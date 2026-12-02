@@ -24,7 +24,8 @@ async function fetchDeliveryPayload() {
       workspaceId,
     )}/external-projects/delivery`,
     {
-      cache: "force-cache",
+      // next.revalidate caches the response; the Workers fetch rejects an
+      // explicit "force-cache" mode.
       next: {
         // The tag is what a publish invalidates; the interval is only the
         // backstop for content changed outside the dashboard.
@@ -56,7 +57,8 @@ export async function getUncachedRichfieldContent(locale: Locale = DEFAULT_LOCAL
       apiBaseUrl: payload.apiBaseUrl,
       locale,
     });
-  } catch {
+  } catch (error) {
+    console.error("[richfield] delivery fetch failed; serving default content", error);
     return getDefaultRichfieldContent(locale);
   }
 }

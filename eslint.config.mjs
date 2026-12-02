@@ -43,6 +43,10 @@ const eslintConfig = defineConfig([
     "coverage/**",
     ".worktrees/**",
     ".claude/worktrees/**",
+    // vinext Workers build output and caches.
+    "dist/**",
+    ".vinext/**",
+    ".wrangler/**",
   ]),
 ]);
 

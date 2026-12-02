@@ -1,0 +1,16 @@
+{
+  // The Worker entry runs on the Workers runtime, whose globals clash with the
+  // DOM lib the app program uses, so it type-checks as its own program.
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "types": ["@cloudflare/workers-types"],
+    "strict": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "noEmit": true
+  },
+  "include": ["./**/*.ts"]
+}

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ContainedImage } from "@/app/_components/primitives/contained-image";
 import { Spread, Eyebrow } from "@/app/_components/magazine/primitives/spread";
 import { RevealOnScroll } from "@/app/_components/reveal-on-scroll";
 import { ItalicText } from "@/app/_components/primitives/italic-text";
@@ -13,13 +14,7 @@ const MARS_WRIGLEY_LOGO = "/photos/logos/mars-wrigley.webp";
 function MarsWrigleyMark() {
   return (
     <span className="relative mx-1 inline-block h-[2.7em] w-[5.6em] align-middle">
-      <Image
-        src={MARS_WRIGLEY_LOGO}
-        alt="Mars · Wrigley"
-        fill
-        sizes="120px"
-        className="object-contain object-center"
-      />
+      <ContainedImage src={MARS_WRIGLEY_LOGO} alt="Mars · Wrigley" sizes="120px" />
     </span>
   );
 }

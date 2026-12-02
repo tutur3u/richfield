@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ContainedImage } from "@/app/_components/primitives/contained-image";
 import { Eyebrow } from "@/app/_components/magazine/primitives/spread";
 import { CtaLink } from "@/app/_components/magazine/primitives/cta-link";
 import { RevealOnScroll } from "@/app/_components/reveal-on-scroll";
@@ -47,13 +47,7 @@ function MarqueeLane({ lane }: { lane: Lane }) {
               key={`${b.name}-${idx}`}
               className="relative h-14 w-[clamp(120px,12vw,180px)] shrink-0 sm:h-16"
             >
-              <Image
-                src={b.logoSrc}
-                alt=""
-                fill
-                sizes="180px"
-                className="object-contain"
-              />
+              <ContainedImage src={b.logoSrc} alt="" sizes="180px" />
             </div>
           ) : null,
         )}
@@ -89,10 +83,13 @@ export function BrandsHeroSpread({
         ))}
       </div>
 
-      {/* Cream wash over the left so the headline reads; lanes breathe on the right. */}
+      {/* Cream wash over the left so the headline reads; lanes breathe on the
+          right. The near-opaque stop runs to 42% because the type column runs
+          to ~48% of the container (~51% of a wide viewport); stopping it at 28%
+          left logos showing through the headline and standfirst. */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-[linear-gradient(90deg,var(--color-cream)_0%,color-mix(in_srgb,var(--color-cream)_95%,transparent)_28%,color-mix(in_srgb,var(--color-cream)_60%,transparent)_50%,transparent_88%)]"
+        className="absolute inset-0 bg-[linear-gradient(90deg,var(--color-cream)_0%,color-mix(in_srgb,var(--color-cream)_95%,transparent)_42%,color-mix(in_srgb,var(--color-cream)_60%,transparent)_58%,transparent_88%)]"
       />
       {/* Soft top/bottom feather so the lanes don't crash into neighbours. */}
       <div

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { ContainedImage } from "@/app/_components/primitives/contained-image";
 import { useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "motion/react";
 
@@ -28,12 +28,10 @@ export function AtlasMap(_props: { locale?: Locale }) {
       className="flex flex-col gap-[clamp(10px,1vw,16px)]"
     >
       <div className="relative ml-auto aspect-[1210/1300] w-full max-w-[calc(86svh*1210/1300)]">
-        <Image
+        <ContainedImage
           src="/photos/map/footprint.webp"
           alt={t("alt")}
-          fill
           sizes="(max-width: 1024px) 100vw, 58vw"
-          className="object-contain"
           priority={false}
         />
       </div>

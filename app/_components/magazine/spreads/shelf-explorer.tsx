@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ContainedImage } from "@/app/_components/primitives/contained-image";
 import {
   useEffect,
   useId,
@@ -124,12 +125,11 @@ function PackshotTile({
       className="group relative overflow-hidden bg-white border border-current/12 transition-[transform,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-gold/55"
       style={style}
     >
-      <Image
+      <ContainedImage
         src={packshot.src}
         alt={packshot.alt}
-        fill
         sizes="(min-width:1024px) 22vw, (min-width:640px) 30vw, 45vw"
-        className="object-contain p-[clamp(8px,1vw,16px)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
+        className="p-[clamp(8px,1vw,16px)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
       />
       <figcaption className="v2-mono v2-size-folio absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 px-3 py-2 opacity-75">
         <span className="truncate">{packshot.name}</span>
@@ -352,12 +352,11 @@ export function ShelfExplorer({
                   key={name}
                   className="relative block h-[clamp(16px,1.7vw,26px)] w-[clamp(52px,5.5vw,90px)]"
                 >
-                  <Image
+                  <ContainedImage
                     src={src}
                     alt={name}
-                    fill
                     sizes="100px"
-                    className="object-contain object-left"
+                    position="left center"
                     // style={{ filter: "grayscale(1) contrast(1.05)", opacity: 0.7 }}
                   />
                 </span>

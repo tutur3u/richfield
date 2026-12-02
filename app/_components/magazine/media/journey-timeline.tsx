@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import Image from "next/image";
+import { ContainedImage } from "@/app/_components/primitives/contained-image";
 import { RevealOnScroll } from "@/app/_components/reveal-on-scroll";
 import { getContent } from "@/content";
 import type { Milestone } from "@/content/en/milestones";
@@ -98,12 +98,11 @@ export function JourneyTimeline({
                 <div className="mb-[clamp(14px,1.6vw,24px)] flex items-end lg:mb-[clamp(30px,3.2vw,44px)] lg:h-[var(--tl-logo-h)]">
                   {logo ? (
                     <span className="relative block h-[clamp(38px,4.6vw,64px)] w-[clamp(120px,14vw,210px)] origin-bottom-left opacity-85 transition-[opacity,translate,scale] duration-300 ease-out group-hover/item:opacity-100 motion-safe:group-hover/item:-translate-y-1.5 motion-safe:group-hover/item:scale-[1.06]">
-                      <Image
+                      <ContainedImage
                         src={logo}
                         alt={m.brand}
-                        fill
                         sizes="210px"
-                        className="object-contain object-left-bottom"
+                        position="left bottom"
                       />
                     </span>
                   ) : null}

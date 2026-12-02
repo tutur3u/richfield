@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ContainedImage } from "@/app/_components/primitives/contained-image";
 import { RevealOnScroll } from "@/app/_components/reveal-on-scroll";
 import { Spread, Eyebrow } from "@/app/_components/magazine/primitives/spread";
 import { CtaLink } from "@/app/_components/magazine/primitives/cta-link";
@@ -97,13 +97,12 @@ export function OrganizationsSpread({
                   <div className="col-span-12 lg:col-span-5 lg:col-start-8">
                     {org.logo ? (
                       <span className="relative mb-[var(--v2-rhythm)] block h-[clamp(56px,6vw,82px)] w-[clamp(170px,20vw,240px)] opacity-85 transition-opacity duration-500 ease-out group-hover/item:opacity-100">
-                        <Image
+                        <ContainedImage
                           src={org.logo}
                           alt=""
                           aria-hidden
-                          fill
                           sizes="180px"
-                          className="object-contain object-left"
+                          position="left center"
                         />
                       </span>
                     ) : null}

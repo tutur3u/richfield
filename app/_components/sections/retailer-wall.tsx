@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Spread } from "@/app/_components/magazine/primitives/spread";
 import { DisplayHeading } from "@/app/_components/primitives/display-heading";
+import { ShopMenu } from "@/app/_components/sections/shop-menu";
 import { RevealOnScroll } from "@/app/_components/reveal-on-scroll";
 import { useTranslations } from "next-intl";
 import type { Locale } from "@/lib/locale";
@@ -94,7 +95,7 @@ export function RetailerWall(_props: { locale?: Locale }) {
 
         <div className="flex flex-col gap-y-[var(--v2-flow)]">
           {channels.map((channel, i) => (
-            <RevealOnScroll key={channel.label} delayMs={i * 80} className="flex flex-col gap-6">
+            <RevealOnScroll key={channel.label} delayMs={i * 80} className={`flex flex-col gap-6 ${channel.items === ECOMMERCE ? "relative z-10" : ""}`}>
               <span className="text-[12px] font-bold uppercase tracking-[0.12em] text-accent-ink">
                 {channel.label}
               </span>
@@ -116,6 +117,7 @@ export function RetailerWall(_props: { locale?: Locale }) {
                   </li>
                 ))}
               </ul>
+              {channel.items === ECOMMERCE ? <ShopMenu /> : null}
             </RevealOnScroll>
           ))}
         </div>

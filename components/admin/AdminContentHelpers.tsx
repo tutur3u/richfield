@@ -124,10 +124,10 @@ export function statusClass(status: RichfieldContentStatus) {
   }
 
   if (status === "scheduled") {
-    return "border-[rgba(217,167,91,0.45)] bg-[rgba(217,167,91,0.14)] text-[var(--copper-dark)]";
+    return "border-[rgba(197,143,27,0.45)] bg-[rgba(197,143,27,0.14)] text-[var(--copper-dark)]";
   }
 
-  return "border-[rgba(184,112,81,0.34)] bg-[rgba(184,112,81,0.1)] text-[var(--clay)]";
+  return "border-[rgba(197,143,27,0.34)] bg-[rgba(197,143,27,0.1)] text-[var(--clay)]";
 }
 
 export function draftFromItem(item: RichfieldAdminContentItem | null): Draft {
@@ -247,7 +247,7 @@ export function ContentCardCover({
 
   return (
     <span
-      className={`relative block min-h-28 overflow-hidden border border-[rgba(184,112,81,0.34)] bg-[rgba(239,207,178,0.55)] bg-center bg-no-repeat ${
+      className={`relative block min-h-28 overflow-hidden border border-[rgba(197,143,27,0.34)] bg-[rgba(239,207,178,0.55)] bg-center bg-no-repeat ${
         isLogo ? "bg-contain" : "bg-cover"
       } ${item.imageUrl ? "" : "grid place-items-center"}`}
       style={

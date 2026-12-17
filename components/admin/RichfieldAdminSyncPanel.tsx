@@ -130,7 +130,7 @@ export function RichfieldAdminSyncPanel() {
             ["Removed", summary?.delete ?? 0],
           ].map(([label, value]) => (
             <div
-              className="border border-[rgba(184,112,81,0.34)] bg-[rgba(255,246,239,0.62)] px-3 py-2"
+              className="border border-[rgba(197,143,27,0.34)] bg-[rgba(255,246,239,0.62)] px-3 py-2"
               key={label}
             >
               <span className="text-[var(--ink-soft)]">{label}</span>

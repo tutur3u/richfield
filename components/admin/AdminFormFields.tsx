@@ -39,7 +39,7 @@ type Draft = RichfieldAdminEditorDraft;
  * assuming parchment.
  */
 const FIELD_LABEL =
-  "text-xs font-bold uppercase tracking-[0.14em] text-gold-strong";
+  "text-xs font-bold uppercase tracking-[0.14em] text-accent-ink";
 
 const FIELD_BASE =
   "w-full min-w-0 border bg-paper px-3 text-sm text-ink outline-none transition " +
@@ -53,7 +53,7 @@ export function EditorStepHeader({ step }: { step: RichfieldEditorStepId }) {
 
   return (
     <div>
-      <p className="text-xs font-black uppercase tracking-[0.18em] text-gold-strong">
+      <p className="text-xs font-black uppercase tracking-[0.18em] text-accent-ink">
         {t(`${step}.label`)}
       </p>
       <p className="mt-2 text-sm leading-6 text-admin-ink-soft">
@@ -443,7 +443,7 @@ export function CheckboxField<TName extends keyof Draft>({
     <label className="flex items-start gap-3 border border-line bg-paper px-3 py-3 text-sm text-ink">
       <input
         checked={value}
-        className="mt-0.5 size-4 accent-gold-strong"
+        className="mt-0.5 size-4 accent-accent-ink"
         disabled={disabled}
         name={name}
         onChange={(event) => onChange(name, event.currentTarget.checked)}

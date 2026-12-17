@@ -1,3 +1,4 @@
+import { BRAND_LOGOS } from "@/lib/brand/logos";
 // The three operating companies, as described in the "Who We Are" section of
 // the final content doc.
 export type Organization = {
@@ -21,7 +22,7 @@ export const organizations: Organization[] = [
     body: "Our core distribution company. Covering all provinces via general trade, modern trade, B2B, and e-commerce — with 180,000+ retail points nationwide.",
     href: "/distribution",
     linkLabel: "Distribution channels",
-    logo: "/photos/logos/richfield.webp",
+    logo: BRAND_LOGOS.worldwide.src,
   },
   {
     name: "Richfield Foods JSC",
@@ -29,6 +30,7 @@ export const organizations: Organization[] = [
     body: "Our packaging and cold storage facility. Located at Duc Hoa 1 Industrial Park, Long An — 20,000 m² of ISO & HACCP certified space with cold storage systems maintained at 18–25°C.",
     href: "/logistics",
     linkLabel: "Logistics & warehousing",
+    logo: BRAND_LOGOS.foods.src,
   },
   {
     name: "Dory Rich JSC",

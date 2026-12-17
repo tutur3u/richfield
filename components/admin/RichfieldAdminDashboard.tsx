@@ -143,7 +143,7 @@ function ContentList({
           className={`min-h-11 w-full border px-4 text-sm font-bold transition sm:w-auto ${
             selectedId === null
               ? "border-[var(--gold)] bg-[var(--navy)] text-[var(--parchment)]"
-              : "border-[rgba(184,112,81,0.48)] bg-white/72 text-[var(--copper-dark)] hover:border-[var(--gold)]"
+              : "border-[rgba(197,143,27,0.48)] bg-white/72 text-[var(--copper-dark)] hover:border-[var(--gold)]"
           }`}
           onClick={onNew}
           type="button"
@@ -158,8 +158,8 @@ function ContentList({
             <button
               className={`grid min-w-0 gap-4 border bg-white/72 p-4 text-left transition ${
                 selectedId === item.id
-                  ? "border-[var(--gold)] shadow-[0_18px_46px_rgba(82,40,37,0.12)]"
-                  : "border-[rgba(184,112,81,0.38)] hover:border-[var(--copper)]"
+                  ? "border-[var(--gold)] shadow-[0_18px_46px_rgba(5,67,114,0.12)]"
+                  : "border-[rgba(197,143,27,0.38)] hover:border-[var(--copper)]"
               }`}
               key={item.id}
               onClick={() => onSelect(item.id)}
@@ -201,7 +201,7 @@ function ContentList({
           ))}
         </div>
       ) : (
-        <div className="border border-dashed border-[rgba(184,112,81,0.5)] bg-white/68 p-6">
+        <div className="border border-dashed border-[rgba(197,143,27,0.5)] bg-white/68 p-6">
           <h3 className="font-display text-3xl leading-none text-[var(--navy)]">
             Nothing here yet.
           </h3>
@@ -483,7 +483,7 @@ export function RichfieldAdminDashboard({
         {showChrome ? (
         <nav
           aria-label="Dashboard areas"
-          className="flex flex-col gap-4 border-b border-[rgba(184,112,81,0.34)] pb-4 sm:flex-row sm:flex-wrap sm:gap-x-8 sm:gap-y-4"
+          className="flex flex-col gap-4 border-b border-[rgba(197,143,27,0.34)] pb-4 sm:flex-row sm:flex-wrap sm:gap-x-8 sm:gap-y-4"
         >
           {tabGroups.map((group) => (
             <div className="min-w-0" key={group.label}>
@@ -497,7 +497,7 @@ export function RichfieldAdminDashboard({
                     className={`min-h-11 border px-3 text-sm font-black transition sm:min-h-10 sm:px-4 ${
                       activeTab === tab.id
                         ? "border-[var(--clay)] bg-[rgba(164,78,67,0.08)] text-[var(--clay)]"
-                        : "border-[rgba(184,112,81,0.28)] bg-white/35 text-[var(--ink-soft)] hover:border-[rgba(184,112,81,0.55)] hover:text-[var(--navy)]"
+                        : "border-[rgba(197,143,27,0.28)] bg-white/35 text-[var(--ink-soft)] hover:border-[rgba(197,143,27,0.55)] hover:text-[var(--navy)]"
                     }`}
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
@@ -529,7 +529,7 @@ export function RichfieldAdminDashboard({
             <section
               aria-label={`${editorTarget.itemId ? "Edit" : "Create"} ${sectionCopy[editorTarget.collectionKey].singular}`}
               aria-modal="true"
-              className={`mx-auto grid max-h-[calc(100vh-2rem)] w-full min-w-0 overscroll-contain border border-[rgba(184,112,81,0.42)] bg-[var(--parchment)] self-center overflow-y-auto p-4 shadow-[0_28px_90px_rgba(12,31,52,0.44)] sm:p-5 ${
+              className={`mx-auto grid max-h-[calc(100vh-2rem)] w-full min-w-0 overscroll-contain border border-[rgba(197,143,27,0.42)] bg-[var(--parchment)] self-center overflow-y-auto p-4 shadow-[0_28px_90px_rgba(12,31,52,0.44)] sm:p-5 ${
                 editorTarget.collectionKey === "image-library"
                   ? "max-w-xl"
                   : "max-w-5xl"
@@ -576,7 +576,7 @@ export function RichfieldAdminDashboard({
                 <section
                   aria-label={RICHFIELD_ADMIN_COPY.editor.unsavedTitle}
                   aria-modal="true"
-                  className="w-full max-w-md border border-[rgba(184,112,81,0.42)] bg-[var(--parchment)] p-5 shadow-[0_24px_80px_rgba(12,31,52,0.42)]"
+                  className="w-full max-w-md border border-[rgba(197,143,27,0.42)] bg-[var(--parchment)] p-5 shadow-[0_24px_80px_rgba(12,31,52,0.42)]"
                   role="alertdialog"
                 >
                   <p className="script-label">

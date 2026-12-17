@@ -109,7 +109,7 @@ export function BrandsHeroSpread({
             <ItalicText text={t("heading")} />
           </h2>
 
-          <p className="v2-size-body max-w-[46ch] text-justify opacity-90">
+          <p className="v2-size-body max-w-[46ch] opacity-90">
             {t("body")}
           </p>
 

@@ -51,7 +51,7 @@ function StoryMeta({
   if (!article.category && !date) return null;
 
   return (
-    <div className="v2-mono v2-size-folio flex flex-wrap items-center gap-x-3 gap-y-2 text-gold-strong">
+    <div className="v2-mono v2-size-folio flex flex-wrap items-center gap-x-3 gap-y-2 text-accent-ink">
       {article.category ? <span>{article.category}</span> : null}
       {article.category && date ? (
         <span aria-hidden className="h-1 w-1 rounded-full bg-current opacity-45" />
@@ -80,8 +80,8 @@ export default async function NewsPage({
           <RevealOnScroll className="mx-auto grid max-w-[1500px] gap-8 border-b border-ink/15 pb-12 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.42fr)] lg:items-end lg:pb-16">
             <div>
               <Eyebrow>{t("eyebrow")}</Eyebrow>
-              <h1 className="font-display mt-6 max-w-5xl text-[clamp(3.25rem,7vw,7.25rem)] leading-[0.92] tracking-[-0.035em] text-balance">
-                <ItalicText text={t("heading")} emClassName="text-gold-strong" />
+              <h1 className="font-display mt-6 max-w-5xl text-[clamp(2.2rem,4.4vw,4.2rem)] leading-[1.2] tracking-[-0.01em] text-balance">
+                <ItalicText text={t("heading")} emClassName="text-accent-ink" />
               </h1>
             </div>
             <p className="v2-size-body max-w-xl text-ink/70 lg:pb-1">
@@ -121,19 +121,19 @@ export default async function NewsPage({
                           src={leadArticle.imageUrl}
                         />
                       ) : (
-                        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(181,135,50,0.18),rgba(16,39,31,0.06))]" />
+                        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(197,143,27,0.18),rgba(5,67,114,0.06))]" />
                       )}
                     </div>
                     <div className="flex flex-col justify-center py-1 lg:py-10">
                       <div className="mb-6 flex items-center gap-3">
-                        <span className="v2-mono v2-size-folio text-gold-strong">
+                        <span className="v2-mono v2-size-folio text-accent-ink">
                           {t("leadStory")}
                         </span>
                         <span aria-hidden className="h-px flex-1 bg-gold/40" />
                       </div>
                       <StoryMeta article={leadArticle} locale={locale} />
                       <h2
-                        className="font-display mt-5 text-[clamp(2.35rem,3.5vw,3.75rem)] leading-[1.02] tracking-[-0.025em] text-balance"
+                        className="font-display mt-5 text-[clamp(1.79rem,2.66vw,2.85rem)] leading-[1.2] tracking-[-0.01em] text-balance"
                         id="lead-story-heading"
                       >
                         {leadArticle.title}
@@ -143,7 +143,7 @@ export default async function NewsPage({
                           {leadArticle.summary}
                         </p>
                       ) : null}
-                      <span className="v2-mono v2-size-folio mt-9 inline-flex items-center gap-3 text-gold-strong">
+                      <span className="v2-mono v2-size-folio mt-9 inline-flex items-center gap-3 text-accent-ink">
                         {t("readStory")}
                         <span
                           aria-hidden
@@ -166,7 +166,7 @@ export default async function NewsPage({
                     <div>
                       <Eyebrow>{t("latestEyebrow")}</Eyebrow>
                       <h2
-                        className="font-display mt-3 text-[clamp(2.5rem,4vw,4.5rem)] leading-none tracking-[-0.025em]"
+                        className="font-display mt-3 text-[clamp(1.9rem,3.04vw,3.42rem)] leading-[1.2] tracking-[-0.01em]"
                         id="latest-news-heading"
                       >
                         {t("latestHeading")}
@@ -194,12 +194,12 @@ export default async function NewsPage({
                                 src={article.imageUrl}
                               />
                             ) : (
-                              <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(181,135,50,0.16),rgba(16,39,31,0.05))]" />
+                              <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(197,143,27,0.16),rgba(5,67,114,0.05))]" />
                             )}
                           </div>
-                          <div className="flex flex-1 flex-col border-b border-ink/20 pb-8 pt-6 transition-colors duration-300 group-hover:border-gold-strong">
+                          <div className="flex flex-1 flex-col border-b border-ink/20 pb-8 pt-6 transition-colors duration-300 group-hover:border-accent-ink">
                             <StoryMeta article={article} locale={locale} />
-                            <h3 className="font-display mt-4 text-[clamp(1.8rem,2.5vw,2.65rem)] leading-[1.04] tracking-[-0.02em] text-balance">
+                            <h3 className="font-display mt-4 text-[clamp(1.37rem,1.9vw,2.01rem)] leading-[1.2] tracking-[-0.01em] text-balance">
                               {article.title}
                             </h3>
                             {article.summary ? (
@@ -207,7 +207,7 @@ export default async function NewsPage({
                                 {article.summary}
                               </p>
                             ) : null}
-                            <span className="v2-mono v2-size-folio mt-auto inline-flex items-center gap-3 pt-7 text-gold-strong">
+                            <span className="v2-mono v2-size-folio mt-auto inline-flex items-center gap-3 pt-7 text-accent-ink">
                               {t("readStory")}
                               <span
                                 aria-hidden

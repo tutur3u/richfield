@@ -220,7 +220,7 @@ export function AdminContentList({
           </p>
         </div>
         {canCreate ? <button
-          className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full bg-admin-navy px-4 text-xs font-bold text-white transition hover:bg-admin-copper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-admin-gold"
+          className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full bg-admin-navy px-4 text-xs font-bold text-white transition hover:bg-admin-navy/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-admin-gold"
           onClick={() => onOpen(null)}
           type="button"
         >
@@ -239,7 +239,7 @@ export function AdminContentList({
           size={18}
         />
         <input
-          className="min-h-12 w-full rounded-xl border border-admin-rule bg-admin-surface py-3 pl-11 pr-4 text-sm text-admin-ink shadow-[0_1px_0_rgb(12_31_52_/_0.03)] outline-none placeholder:text-admin-ink-soft/65 focus:border-admin-gold focus:ring-3 focus:ring-admin-gold/10"
+          className="min-h-12 w-full rounded-xl border border-admin-rule bg-admin-surface py-3 pl-11 pr-4 text-sm text-admin-ink shadow-[0_1px_0_rgb(5_67_114_/_0.03)] outline-none placeholder:text-admin-ink-soft/65 focus:border-admin-gold focus:ring-3 focus:ring-admin-gold/10"
           id={searchId}
           onChange={(event) => setSearch(event.target.value)}
           placeholder={t("search", { title })}
@@ -248,7 +248,7 @@ export function AdminContentList({
         />
       </div>
 
-      <div className={`grid gap-3 rounded-2xl border border-admin-rule bg-admin-panel p-3 shadow-[0_1px_0_rgb(12_31_52_/_0.03)] lg:items-end ${isNews ? "lg:grid-cols-[minmax(0,1.2fr)_repeat(3,minmax(0,0.8fr))_auto]" : isResponse ? "lg:grid-cols-[minmax(0,1.2fr)_repeat(2,minmax(0,0.9fr))_auto]" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]"}`}>
+      <div className={`grid gap-3 rounded-2xl border border-admin-rule bg-admin-panel p-3 shadow-[0_1px_0_rgb(5_67_114_/_0.03)] lg:items-end ${isNews ? "lg:grid-cols-[minmax(0,1.2fr)_repeat(3,minmax(0,0.8fr))_auto]" : isResponse ? "lg:grid-cols-[minmax(0,1.2fr)_repeat(2,minmax(0,0.9fr))_auto]" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]"}`}>
           <ListSelect
             icon={<SortAscending aria-hidden size={17} />}
             label={t("sortBy")}
@@ -367,7 +367,7 @@ export function AdminContentList({
       ) : null}
 
       {!query.isPending && items.length === 0 && !query.isError ? (
-        <div className="grid min-h-52 place-items-center rounded-2xl border border-admin-rule bg-admin-surface px-6 py-9 text-center shadow-[0_1px_0_rgb(12_31_52_/_0.03)]">
+        <div className="grid min-h-52 place-items-center rounded-2xl border border-admin-rule bg-admin-surface px-6 py-9 text-center shadow-[0_1px_0_rgb(5_67_114_/_0.03)]">
           <div className="grid max-w-md justify-items-center">
             <span className="mb-5 grid size-12 place-items-center rounded-full bg-admin-gold/12 text-admin-copper">
               {isGallery ? (
@@ -394,7 +394,7 @@ export function AdminContentList({
             </button>
           ) : canCreate ? (
             <button
-              className="mt-6 inline-flex min-h-10 items-center gap-2 rounded-full bg-admin-navy px-4 text-xs font-bold text-white transition hover:bg-admin-copper"
+              className="mt-6 inline-flex min-h-10 items-center gap-2 rounded-full bg-admin-navy px-4 text-xs font-bold text-white transition hover:bg-admin-navy/85"
               onClick={() => onOpen(null)}
               type="button"
             >

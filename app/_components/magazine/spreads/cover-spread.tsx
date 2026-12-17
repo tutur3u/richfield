@@ -55,7 +55,7 @@ export function CoverSpread(_props: { locale?: Locale } = {}) {
       onMouseLeave={onLeave}
       onFocus={onEnter}
       onBlur={onLeave}
-      className="v2-display relative isolate z-10 flex min-h-[100svh] flex-col overflow-hidden bg-ink text-cream"
+      className="v2-display relative isolate z-10 flex min-h-[100svh] flex-col overflow-hidden bg-brand-blue text-cream"
     >
       {/* Full-bleed cover photograph carousel — crossfade between entries.
           AnimatePresence keeps incoming + outgoing photos mounted long enough
@@ -89,12 +89,12 @@ export function CoverSpread(_props: { locale?: Locale } = {}) {
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10
-                   bg-[linear-gradient(180deg,oklch(0.22_0.015_158/0.82)_0%,oklch(0.22_0.015_158/0.28)_22%,oklch(0.22_0.015_158/0.26)_45%,oklch(0.22_0.015_158/0.94)_100%)]"
+                   bg-[linear-gradient(180deg,rgb(5_67_114/0.82)_0%,rgb(5_67_114/0.28)_22%,rgb(5_67_114/0.26)_45%,rgb(5_67_114/0.94)_100%)]"
       />
       <div
         aria-hidden
         className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[28%] lg:block
-                   bg-[linear-gradient(270deg,oklch(0.22_0.015_158/0.55)_0%,oklch(0.22_0.015_158/0)_100%)]"
+                   bg-[linear-gradient(270deg,rgb(5_67_114/0.55)_0%,rgb(5_67_114/0)_100%)]"
       />
 
       <div className="flex-1" aria-hidden />
@@ -108,12 +108,12 @@ export function CoverSpread(_props: { locale?: Locale } = {}) {
               {t("headlineLine1")}
             </motion.span>
             <motion.span className="block" {...enter(0.53)}>
-              <ItalicText text={t("headlineLine2")} emClassName="italic text-gold" />
+              <ItalicText text={t("headlineLine2")} emClassName="not-italic" />
             </motion.span>
           </h1>
 
           <motion.div
-            className="v2-mono v2-size-eyebrow mt-[var(--v2-rhythm)] flex items-center gap-3 text-gold"
+            className="v2-mono v2-size-eyebrow mt-[var(--v2-rhythm)] flex items-center gap-3 text-cream"
             {...enter(0.75)}
           >
             <span aria-hidden className="inline-block h-px w-8 bg-current opacity-80" />

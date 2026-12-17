@@ -1,64 +1,39 @@
 ---
-name: Richfield · Issue 30 Worldwide
-description: Editorial magazine system for a 30-year FMCG distribution group — warm paper, single gold accent, asymmetric broadsheet storytelling.
+name: Richfield
+description: Editorial layout for an FMCG distribution group, in the 2026 brand identity — white pages, gold and blue, Open Sans.
 register: brand
 colors:
-  ink: "oklch(0.22 0.015 158)"
-  paper: "oklch(0.985 0.006 70)"
-  cream: "oklch(0.96 0.018 82)"
-  white: "oklch(1 0 0)"
-  gold: "oklch(0.72 0.16 78)"
-  gold-strong: "oklch(0.62 0.14 75)"
-  gold-rule: "oklch(0.58 0.15 75)"
-  sunrise: "oklch(0.84 0.13 88)"
-  green: "oklch(0.51 0.135 148)"
-  forest: "oklch(0.32 0.062 155)"
-  muted: "oklch(0.52 0.018 250)"
-  line: "oklch(0.86 0.018 82)"
+  ink: "#231F20"
+  cream: "#FFFFFF"
+  white: "#FFFFFF"
+  paper: "#F8F3E7"
+  line: "#E4DED0"
+  gold: "#C58F1B"
+  brand-blue: "#054372"
+  accent-ink: "#054372"
+  green: "#006838"
 typography:
   display:
-    fontFamily: "Fraunces, Georgia, serif"
-    fontSize: "clamp(4rem, 12vw, 11rem)"
-    fontWeight: 300
-    lineHeight: 0.92
-    letterSpacing: "-0.035em"
-    fontVariation: "'SOFT' 20, 'opsz' 96"
-  headline:
-    fontFamily: "Fraunces, Georgia, serif"
-    fontSize: "clamp(2.6rem, 5vw, 4.5rem)"
-    fontWeight: 340
-    lineHeight: 0.98
-    letterSpacing: "-0.026em"
-  standfirst:
-    fontFamily: "Fraunces, Georgia, serif"
-    fontSize: "clamp(2rem, 5vw, 4.5rem)"
-    fontWeight: 340
-    lineHeight: 1.05
-    letterSpacing: "-0.025em"
-  title:
-    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.3rem, 1.7vw, 1.55rem)"
-    fontWeight: 500
-    lineHeight: 1.1
-    letterSpacing: "-0.018em"
-  body:
-    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(16px, 1.1vw, 17px)"
-    fontWeight: 400
-    lineHeight: 1.6
-    letterSpacing: "normal"
-  label:
-    fontFamily: "Geist Mono, ui-monospace, monospace"
-    fontSize: "clamp(12px, 1vw, 14px)"
-    fontWeight: 400
+    fontFamily: "Open Sans, ui-sans-serif, system-ui, sans-serif"
+    fontWeight: 800
     lineHeight: 1.2
-    letterSpacing: "0.22em"
-  accent:
-    fontFamily: "Newsreader, Georgia, serif"
-    fontSize: "clamp(4.4rem, 7.5vw, 6.8rem)"
+    letterSpacing: "-0.01em"
+  headline:
+    fontFamily: "Open Sans, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(2.25rem, 4.6vw, 4.25rem)"
+    fontWeight: 800
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
+  body:
+    fontFamily: "Open Sans, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(16px, 1.2vw, 18px)"
     fontWeight: 400
-    lineHeight: 0.78
-    letterSpacing: "-0.02em"
+    lineHeight: 1.5
+  label:
+    fontFamily: "Open Sans, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(12px, 1vw, 14px)"
+    fontWeight: 700
+    letterSpacing: "0.12em"
 rounded:
   none: "0"
   hairline: "2px"
@@ -72,27 +47,36 @@ spacing:
   shell: "1500px"
 components:
   eyebrow-label:
-    textColor: "{colors.gold-strong}"
+    textColor: "{colors.accent-ink}"
     typography: "{typography.label}"
   headline:
     textColor: "{colors.ink}"
     typography: "{typography.headline}"
   drop-cap:
-    textColor: "{colors.gold-strong}"
-    typography: "{typography.accent}"
+    textColor: "{colors.accent-ink}"
+    typography: "{typography.display}"
   folio:
     textColor: "{colors.ink}"
     typography: "{typography.label}"
   stat-figure:
     textColor: "{colors.ink}"
-    typography: "{typography.title}"
+    typography: "{typography.headline}"
   pillar-card:
     backgroundColor: "{colors.cream}"
     textColor: "{colors.ink}"
     rounded: "{rounded.none}"
 ---
 
-# Design System: Richfield · Issue 30 Worldwide
+# Design System: Richfield
+
+## Brand identity (2026) — read this first
+
+This section wins wherever the older notes below disagree. The notes below still describe layout, spacing and motion; their colours, typefaces and italics are history.
+
+- **Logo.** Use `BrandLogo` (`app/_components/brand/brand-logo.tsx`), which reads `lib/brand/logos.ts`. The files in `public/brand/` are unmodified masters: never redraw, retype, recolour or tint them. Gold logo on white only; white logo on brand blue, gold, or a blue-tinted photo. Never put it on black. Keep it at least 32px high (40px with a descriptor) and leave a quarter of the symbol's diameter clear around it.
+- **Icons and share image.** Generated from the masters by `node scripts/build-brand-assets.mjs`.
+- **Colour.** White is the main background and `paper` (a light gold tint) the secondary one. `gold` is for rules, fills and graphics, never for text on a light surface: use `accent-ink` (brand blue) or `ink`. Text on gold is white, large and bold. Green belongs to Richfield Foods and to success states.
+- **Type.** Open Sans everywhere: ExtraBold headings, SemiBold or Bold labels, Regular body, left-aligned, line height 1.2 to 1.5. Emphasis is blue, not italic. Candara appears only inside the logo artwork.
 
 ## 1. Overview
 

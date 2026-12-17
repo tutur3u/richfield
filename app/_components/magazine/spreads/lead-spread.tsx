@@ -58,7 +58,7 @@ export function LeadSpread({
           </RevealOnScroll>
 
           <RevealOnScroll delayMs={120}>
-            <p className="v2-dropcap v2-size-body text-justify opacity-90">
+            <p className="v2-dropcap v2-size-body opacity-90">
               {hasMark ? (
                 <>
                   {introParts[0]}
@@ -103,7 +103,7 @@ export function LeadSpread({
 
               <h2 className="font-display v2-size-standfirst">
                 {founder.name}
-                <span className="text-gold-strong">.</span>
+                <span className="text-accent-ink">.</span>
               </h2>
             </RevealOnScroll>
 
@@ -111,14 +111,14 @@ export function LeadSpread({
               {founder.bio.map((para, i) => (
                 <p
                   key={i}
-                  className={`v2-size-body text-justify opacity-90 ${i === 0 ? "v2-dropcap" : "mt-[var(--v2-rhythm)]"}`}
+                  className={`v2-size-body opacity-90 ${i === 0 ? "v2-dropcap" : "mt-[var(--v2-rhythm)]"}`}
                 >
                   {para}
                 </p>
               ))}
 
-              <blockquote className="mt-[var(--v2-flow)] border-l-2 border-gold-strong pl-5">
-                <p className="v2-italic text-[clamp(1.4rem,2.4vw,2rem)] leading-[1.25] text-gold-strong">
+              <blockquote className="mt-[var(--v2-flow)] border-l-2 border-accent-ink pl-5">
+                <p className="v2-italic text-[clamp(1.4rem,2.4vw,2rem)] leading-[1.25] text-accent-ink">
                   “{founder.motto}”
                 </p>
               </blockquote>

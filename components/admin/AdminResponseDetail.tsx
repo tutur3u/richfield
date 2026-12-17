@@ -106,7 +106,7 @@ export function AdminResponseDetail({ item, sectionHref }: { item: RichfieldAdmi
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
-            {item.email ? <Button render={<a href={`mailto:${item.email}`} />} className="bg-admin-navy text-white hover:bg-admin-copper"><PaperPlaneTilt aria-hidden data-icon="inline-start" />{t("reply")}</Button> : null}
+            {item.email ? <Button render={<a href={`mailto:${item.email}`} />} className="bg-admin-navy text-white hover:bg-admin-navy/85"><PaperPlaneTilt aria-hidden data-icon="inline-start" />{t("reply")}</Button> : null}
             <Button aria-label={t("delete")} className="text-red-600" onClick={() => setConfirmDelete(true)} size="icon" variant="outline"><Trash aria-hidden /></Button>
           </div>
         </div>

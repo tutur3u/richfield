@@ -3,10 +3,9 @@ import { Spread, Eyebrow } from "@/app/_components/magazine/primitives/spread";
 import { CtaLink } from "@/app/_components/magazine/primitives/cta-link";
 import { RevealOnScroll } from "@/app/_components/reveal-on-scroll";
 import { useTranslations } from "next-intl";
+import { BrandLogo } from "@/app/_components/brand/brand-logo";
 import { getContent } from "@/content";
 import type { Locale } from "@/lib/locale";
-
-const RICHFIELD_LOGO = "/photos/logos/richfield.webp";
 
 export function JointVentureSpread({ locale = "en" }: { locale?: Locale }) {
   const { partnerLogos, site } = getContent(locale);
@@ -20,16 +19,16 @@ export function JointVentureSpread({ locale = "en" }: { locale?: Locale }) {
       surfaceClass="v2-plate-fade-bottom"
     >
       {/* One centered composition on a single vertical spine, framed as a
-          boxed magazine feature: a warm paper plate with a fine gold frame,
+          boxed magazine feature: a white plate with a fine gold frame,
           the section label straddling the top border as a tab so the label
           and the box read as one object. Inside, the lockup diagrams the
           venture itself: the two parent marks flow down a hairline into the
           Dory Rich mark and its link. */}
-      <RevealOnScroll className="relative w-full border border-gold-strong/30 bg-paper px-[clamp(24px,4vw,64px)] py-[clamp(44px,5.5vw,84px)]">
+      <RevealOnScroll className="relative w-full border border-gold/50 bg-white px-[clamp(24px,4vw,64px)] py-[clamp(44px,5.5vw,84px)]">
         {/* Label tab — straddles the top border; its paper fill cuts the
             border line behind the text. */}
-        <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap bg-paper px-[clamp(14px,1.6vw,24px)]">
-          <Eyebrow tone="gold" className="justify-center">
+        <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap bg-white px-[clamp(14px,1.6vw,24px)]">
+          <Eyebrow className="justify-center">
             {t("eyebrow")}
           </Eyebrow>
         </div>
@@ -64,19 +63,15 @@ export function JointVentureSpread({ locale = "en" }: { locale?: Locale }) {
                   width={80}
                   height={80}
                   sizes="128px"
-                  className="h-[clamp(44px,4.8vw,64px)] w-auto object-contain"
+                  className="h-[clamp(68px,5vw,76px)] w-auto object-contain"
                 />
               ) : null}
-              <span aria-hidden className="text-gold text-[clamp(1.1rem,1.4vw,1.4rem)]">
+              <span aria-hidden className="text-ink-soft text-[clamp(1.1rem,1.4vw,1.4rem)]">
                 &times;
               </span>
-              <Image
-                src={RICHFIELD_LOGO}
-                alt="Richfield Group"
-                width={120}
-                height={110}
-                sizes="128px"
-                className="h-[clamp(44px,4.8vw,64px)] w-auto object-contain"
+              <BrandLogo
+                name="richfieldStackedGold"
+                className="h-[clamp(68px,5vw,76px)] w-auto"
               />
             </div>
 

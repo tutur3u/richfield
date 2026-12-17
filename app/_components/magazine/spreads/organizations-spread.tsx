@@ -55,7 +55,7 @@ export function OrganizationsSpread({
           </h1>
         </div>
         <p
-          className="v2-enter col-span-12 self-end v2-size-body text-justify opacity-90 lg:col-span-6 lg:col-start-7"
+          className="v2-enter col-span-12 self-end v2-size-body opacity-90 lg:col-span-6 lg:col-start-7"
           style={{ animationDelay: "180ms" }}
         >
           {whoWeAreIntro}
@@ -80,7 +80,7 @@ export function OrganizationsSpread({
                   aria-hidden
                   className="pointer-events-none absolute -left-[0.04em] top-1/2 z-0 -translate-y-1/2 select-none"
                 >
-                  <span className="v2-numeral-drift block font-display italic leading-[0.78] tracking-[-0.04em] text-[clamp(7rem,24vw,17rem)] text-ink opacity-[0.05] transition-[color,opacity] duration-500 ease-out group-hover/item:text-gold-strong group-hover/item:opacity-[0.13]">
+                  <span className="v2-numeral-drift block font-display leading-[0.78] tracking-[-0.04em] text-[clamp(7rem,24vw,17rem)] text-ink opacity-[0.05] transition-[color,opacity] duration-500 ease-out group-hover/item:text-accent-ink group-hover/item:opacity-[0.13]">
                     {n}
                   </span>
                 </span>
@@ -96,12 +96,13 @@ export function OrganizationsSpread({
                   </div>
                   <div className="col-span-12 lg:col-span-5 lg:col-start-8">
                     {org.logo ? (
-                      <span className="relative mb-[var(--v2-rhythm)] block h-[clamp(56px,6vw,82px)] w-[clamp(170px,20vw,240px)] opacity-85 transition-opacity duration-500 ease-out group-hover/item:opacity-100">
+                      <span className="relative mb-[var(--v2-rhythm)] block h-[clamp(56px,6vw,82px)] w-[clamp(170px,20vw,240px)]">
                         <ContainedImage
                           src={org.logo}
                           alt=""
                           aria-hidden
-                          sizes="180px"
+                          sizes="240px"
+                          unoptimized={org.logo.endsWith(".svg")}
                           position="left center"
                         />
                       </span>

@@ -29,9 +29,9 @@ describe("<GraphicNumeral>", () => {
     expect(container.textContent).toBe("3");
   });
 
-  it("applies the gold gradient tone", () => {
+  it("applies the flat brand gold tone", () => {
     render(<GraphicNumeral tone="gold">62</GraphicNumeral>);
-    expect(screen.getByText("62").className).toMatch(/bg-clip-text/);
+    expect(screen.getByText("62").className).toMatch(/text-gold/);
   });
 });
 

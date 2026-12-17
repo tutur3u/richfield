@@ -18,7 +18,7 @@ describe("<LeadSpread>", () => {
     render(<LeadSpread />);
     expect(
       screen.getByText(
-        /what began as a single partnership with mars wrigley in 1994/i,
+        /what began as a single partnership with/i,
       ),
     ).toBeInTheDocument();
   });

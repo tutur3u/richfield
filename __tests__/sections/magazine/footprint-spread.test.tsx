@@ -12,17 +12,17 @@ describe("<FootPrintSpread>", () => {
     const { container } = render(<FootPrintSpread />);
     const h2 = container.querySelector("h2");
     expect(h2?.textContent).toMatch(
-      /3 countries\.\s*3\s*generations\.\s*1 promise\./i,
+      /3 countries,\s*3\s*generations,\s*1 promise\./i,
     );
   });
 
-  it("emphasises 'promise' in italic gold", () => {
+  it("emphasises 'promise' in the brand text accent", () => {
     const { container } = render(<FootPrintSpread />);
     const em = Array.from(container.querySelectorAll("em")).find(
       (e) => e.textContent?.trim().toLowerCase() === "promise",
     );
     expect(em).toBeDefined();
-    expect(em?.className).toMatch(/gold/i);
+    expect(em?.className).toMatch(/text-accent-ink/);
   });
 
   it("renders the client body copy without an em dash", () => {

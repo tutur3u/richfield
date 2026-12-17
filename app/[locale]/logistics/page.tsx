@@ -48,17 +48,17 @@ export default async function LogisticsPage({
 
         <HubScrollytelling locale={locale} />
 
-        {/* Inside the operation — a cinematic video stage on the forest field,
+        {/* Inside the operation — a cinematic video stage on white,
             sized to one viewport. */}
         <section className="v2-display relative flex w-full flex-col justify-center overflow-clip bg-cream text-ink lg:min-h-screen">
           <div className="mx-auto flex w-full max-w-[1100px] flex-col gap-y-[var(--v2-rhythm)] px-6 py-[clamp(36px,4vw,60px)] sm:px-10 lg:px-12">
             {/* Masthead: kicker + headline left, lede right, over a drawn rule. */}
             <RevealOnScroll as="div" className="flex flex-col gap-y-[var(--v2-rhythm)]">
               <div className="flex flex-col gap-y-[var(--v2-rhythm)]">
-                <p className="v2-mono v2-size-folio text-gold-strong">
+                <p className="v2-mono v2-size-folio text-accent-ink">
                   {t("operationKicker")}
                 </p>
-                <h2 className="font-display text-[clamp(2.3rem,4vw,3.4rem)] leading-[1.0] tracking-[-0.022em] lg:text-nowrap">
+                <h2 className="font-display text-[clamp(1.75rem,3.04vw,2.58rem)] leading-[1.2] tracking-[-0.01em] lg:text-nowrap">
                   <ItalicText text={t("operationHeading")} />
                 </h2>
               </div>

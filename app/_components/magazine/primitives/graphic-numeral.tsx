@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 // ---------------------------------------------------------------------------
-// GraphicNumeral — an oversized Fraunces figure or letter used as composition,
+// GraphicNumeral — an oversized display figure or letter used as composition,
 // not as a label: the dominant graphic element that anchors a spread (the
 // magazine "139 / 62" giant figure, or a letterform behind a portrait). It is
 // always decorative (aria-hidden) and should sit on a real number — a chapter
@@ -16,9 +16,9 @@ type Tone = "gold" | "ghost" | "solid";
 const TONE: Record<Tone, string> = {
   // Watermark behind content — inherits the surface's text colour.
   ghost: "text-current opacity-[0.06]",
-  // The gold-gradient numeral treatment shared with the stat figures.
-  gold: "bg-[linear-gradient(165deg,var(--color-sunrise)_0%,var(--color-gold-strong)_92%)] bg-clip-text text-transparent",
-  solid: "text-gold-strong",
+  // Decorative gold numeral; never used for text that has to be read.
+  gold: "text-gold",
+  solid: "text-accent-ink",
 };
 
 type GraphicNumeralProps = {
@@ -35,7 +35,7 @@ export function GraphicNumeral({
   return (
     <span
       aria-hidden
-      className={`font-display block select-none italic leading-[0.8] tracking-[-0.03em] text-[clamp(7rem,22vw,18rem)] ${TONE[tone]} ${className}`}
+      className={`font-display block select-none leading-[0.8] tracking-[-0.03em] text-[clamp(7rem,22vw,18rem)] ${TONE[tone]} ${className}`}
     >
       {children}
     </span>

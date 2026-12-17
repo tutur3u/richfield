@@ -137,16 +137,16 @@ export function VerifyTokenClient() {
     return (
       <>
         <span aria-hidden className="block h-px w-12 bg-gold opacity-80" />
-        <h1 className="mt-5 font-display text-[clamp(1.9rem,3.4vw,2.4rem)] leading-[1.05] tracking-[-0.015em] text-gold">
+        <h1 className="mt-5 font-display text-[clamp(1.9rem,3.4vw,2.4rem)] leading-[1.05] tracking-[-0.015em] text-accent-ink">
           You have been invited
         </h1>
-        <p className="mt-3 text-sm leading-6 text-cream/72">
+        <p className="mt-3 text-sm leading-6 text-admin-ink-soft">
           Accept your invitation to the Richfield workspace to open the content
           dashboard.
         </p>
         {error ? (
           <p
-            className="mt-3 border-l-2 border-red-300/50 pl-3 text-sm leading-6 text-cream/80"
+            className="mt-3 border-l-2 border-red-300/50 pl-3 text-sm leading-6 text-admin-ink-soft"
             role="alert"
           >
             {error}
@@ -178,13 +178,13 @@ export function VerifyTokenClient() {
     return (
       <>
         <span aria-hidden className="block h-px w-12 bg-red-300/70" />
-        <h1 className="mt-5 font-display text-[clamp(1.9rem,3.4vw,2.4rem)] leading-[1.05] tracking-[-0.015em] text-gold">
+        <h1 className="mt-5 font-display text-[clamp(1.9rem,3.4vw,2.4rem)] leading-[1.05] tracking-[-0.015em] text-accent-ink">
           We could not sign you in
         </h1>
         {/* The upstream reason, verbatim: it is the only thing that tells an
             operator whether to retry or to ask for workspace access. */}
         <p
-          className="mt-3 border-l-2 border-red-300/50 pl-3 text-sm leading-6 text-cream/80"
+          className="mt-3 border-l-2 border-red-300/50 pl-3 text-sm leading-6 text-admin-ink-soft"
           role="alert"
         >
           {error}
@@ -210,12 +210,12 @@ export function VerifyTokenClient() {
         aria-hidden
         className="block h-px w-12 bg-gold opacity-80"
       />
-      <h1 className="mt-5 font-display text-[clamp(1.9rem,3.4vw,2.4rem)] leading-[1.05] tracking-[-0.015em] text-gold">
+      <h1 className="mt-5 font-display text-[clamp(1.9rem,3.4vw,2.4rem)] leading-[1.05] tracking-[-0.015em] text-accent-ink">
         {state === "success" ? "You are signed in" : "Signing you in"}
       </h1>
       <p
         aria-live="polite"
-        className="mt-3 text-sm leading-6 text-cream/70"
+        className="mt-3 text-sm leading-6 text-admin-ink-soft"
       >
         {state === "success"
           ? "Opening your dashboard…"

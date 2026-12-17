@@ -77,7 +77,7 @@ export function PeopleMosaic(_props: { locale?: Locale } = {}) {
     alt: photoAlts[i] ?? "",
   }));
   return (
-    <section id="people" className="relative w-full bg-ink">
+    <section id="people" className="relative w-full bg-brand-blue">
       <ColumnsPhotoAlbum
         photos={photos}
         render={{ image: renderNextImage }}

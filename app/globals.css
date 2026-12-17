@@ -5,21 +5,26 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-gold: oklch(0.72 0.16 78);
-  --color-gold-strong: oklch(0.62 0.14 75);
-  --color-gold-rule: oklch(0.58 0.15 75);
-  --color-sunrise: oklch(0.84 0.13 88);
-  --color-green: oklch(0.51 0.135 148);
-  --color-forest: oklch(0.32 0.062 155);
-  --color-ink: oklch(0.22 0.015 158);
-  --color-paper: oklch(0.985 0.006 70);
-  --color-cream: oklch(0.96 0.018 82);
-  --color-muted: oklch(0.52 0.018 250);
+  /* Brand palette (guidelines v1.1). Gold is for the logo, rules and graphics:
+     it never carries text on a light surface. Text is ink or accent-ink. On a
+     gold surface text is white, large and bold. */
+  --color-gold: #c58f1b;
+  --color-gold-rule: #c58f1b;
+  --color-brand-blue: #054372;
+  --color-green: #006838;
+  --color-ink: #231f20;
+  /* Emphasised words, links, labels and calls to action. */
+  --color-accent-ink: #054372;
+  /* White is the main background; `cream` is also the light text colour on
+     blue, gold and photographs. `paper` is the pale gold panel tint. */
+  --color-cream: #ffffff;
+  --color-paper: #f8f3e7;
+  --color-muted: #5b5758;
   /* Grey body/label text on the public magazine. Kept separate from `muted`,
      which shadcn's @theme inline block below remaps to a near-white surface
      token — sharing the name made `text-muted` labels render invisible. */
-  --color-ink-soft: oklch(0.52 0.018 250);
-  --color-line: oklch(0.86 0.018 82);
+  --color-ink-soft: #5b5758;
+  --color-line: #e4ded0;
 
   /* Admin editorial palette, registered so the /admin surface has real
      utilities (bg-admin-navy, text-admin-ink-soft, border-admin-rule) rather
@@ -27,28 +32,28 @@
      Prefixed because `gold` and `ink` already name different site colours
      above and the two palettes must not quietly blend. The :root aliases below
      keep their literal values — the dashboard still reads those directly. */
-  --color-admin-navy: #0c1f34;
-  --color-admin-ink: #241f1a;
-  --color-admin-ink-soft: #6f6557;
-  --color-admin-parchment: #f6efe1;
-  --color-admin-clay: #b87051;
-  --color-admin-copper: #a85f3f;
-  --color-admin-copper-dark: #8c4c30;
-  --color-admin-gold: #d9a75b;
-  --color-admin-surface: rgb(255 253 248 / 86%);
-  --color-admin-panel: #fffdf8;
-  --color-admin-rule: rgb(184 112 81 / 28%);
-  --color-admin-rule-strong: rgb(184 112 81 / 42%);
-  --color-admin-sidebar: #eee3d2;
-  --color-admin-sidebar-active: rgb(12 31 52 / 9%);
-  --color-admin-sidebar-hover: rgb(12 31 52 / 5%);
-  --color-admin-sidebar-ink: #302920;
-  --color-admin-sidebar-ink-soft: #6f665b;
-  --color-admin-sidebar-accent: #965637;
-  --color-admin-sidebar-rule: rgb(80 62 44 / 14%);
+  --color-admin-navy: #054372;
+  --color-admin-ink: #231f20;
+  --color-admin-ink-soft: #5b5758;
+  --color-admin-parchment: #f8f3e7;
+  --color-admin-clay: #054372;
+  --color-admin-copper: #054372;
+  --color-admin-copper-dark: #054372;
+  --color-admin-gold: #c58f1b;
+  --color-admin-surface: rgb(255 255 255 / 86%);
+  --color-admin-panel: #ffffff;
+  --color-admin-rule: rgb(197 143 27 / 30%);
+  --color-admin-rule-strong: rgb(197 143 27 / 48%);
+  --color-admin-sidebar: #f3e9d1;
+  --color-admin-sidebar-active: rgb(5 67 114 / 10%);
+  --color-admin-sidebar-hover: rgb(5 67 114 / 6%);
+  --color-admin-sidebar-ink: #231f20;
+  --color-admin-sidebar-ink-soft: #5b5758;
+  --color-admin-sidebar-accent: #054372;
+  --color-admin-sidebar-rule: rgb(35 31 32 / 14%);
 
-  --font-display: var(--font-fraunces);
-  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-open-sans);
+  --font-sans: var(--font-open-sans);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -79,14 +84,14 @@
      nothing — backgrounds fall transparent and accents disappear. Values match
      the literal rgba() accents already used across the admin components so the
      surface, borders, and accents stay internally consistent. */
-  --navy: #0c1f34;
-  --ink: #241f1a;
-  --ink-soft: #6f6557;
-  --parchment: #f6efe1;
-  --clay: #b87051;
-  --copper: #a85f3f;
-  --copper-dark: #8c4c30;
-  --gold: #d9a75b;
+  --navy: #054372;
+  --ink: #231f20;
+  --ink-soft: #5b5758;
+  --parchment: #f8f3e7;
+  --clay: #054372;
+  --copper: #054372;
+  --copper-dark: #054372;
+  --gold: #c58f1b;
   --teal: #1f6b73;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -145,19 +150,19 @@ html {
 }
 
 body {
-  background: var(--color-paper);
+  background: var(--color-cream);
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 17px;
   line-height: 1.55;
-  font-feature-settings: "ss01", "ss02";
 }
 
-/* Fraunces fine-tuning: dial down the SOFT axis for sharper, more
-   decisive glyphs (default is rounder), and bump opsz at display sizes
-   for the editorial-poster feel. Italic emphasis stays readable. */
-.font-display {
-  font-variation-settings: "SOFT" 20, "opsz" 96;
+/* Headings are Open Sans ExtraBold. In the components layer so a weight
+   utility on the element can still override it. */
+@layer components {
+  .font-display {
+    font-weight: 800;
+  }
 }
 
 /* Continuous-scroll lanes for the brand marquee. Track is doubled, so
@@ -186,31 +191,31 @@ body {
 .photo-overlay-right {
   background: linear-gradient(
     180deg,
-    oklch(0.96 0.018 82 / 0.96) 0%,
-    oklch(0.96 0.018 82 / 0.94) 70%,
-    oklch(0.96 0.018 82 / 0.65) 100%
+    rgb(255 255 255 / 0.96) 0%,
+    rgb(255 255 255 / 0.94) 70%,
+    rgb(255 255 255 / 0.65) 100%
   );
 }
 @media (min-width: 1024px) {
   .photo-overlay-left {
     background: linear-gradient(
       90deg,
-      oklch(0.96 0.018 82 / 0.95) 0%,
-      oklch(0.96 0.018 82 / 0.84) 20%,
-      oklch(0.96 0.018 82 / 0.60) 42%,
-      oklch(0.96 0.018 82 / 0.40) 65%,
-      oklch(0.96 0.018 82 / 0.30) 86%,
-      oklch(0.96 0.018 82 / 0) 100%
+      rgb(255 255 255 / 0.95) 0%,
+      rgb(255 255 255 / 0.84) 20%,
+      rgb(255 255 255 / 0.60) 42%,
+      rgb(255 255 255 / 0.40) 65%,
+      rgb(255 255 255 / 0.30) 86%,
+      rgb(255 255 255 / 0) 100%
     );
   }
   .photo-overlay-right {
     background: linear-gradient(
       270deg,
-      oklch(0.96 0.018 82 / 0.95) 0%,
-      oklch(0.96 0.018 82 / 0.84) 20%,
-      oklch(0.96 0.018 82 / 0.70) 65%,
-      oklch(0.96 0.018 82 / 0.45) 86%,
-      oklch(0.96 0.018 82 / 0) 100%
+      rgb(255 255 255 / 0.95) 0%,
+      rgb(255 255 255 / 0.84) 20%,
+      rgb(255 255 255 / 0.70) 65%,
+      rgb(255 255 255 / 0.45) 86%,
+      rgb(255 255 255 / 0) 100%
     );
   }
 }
@@ -228,8 +233,8 @@ body {
 }
 
 ::selection {
-  background: var(--color-green);
-  color: var(--color-paper);
+  background: var(--color-brand-blue);
+  color: var(--color-cream);
 }
 
 :focus-visible {
@@ -286,24 +291,24 @@ button:focus-visible {
 
 .v2-surface-page    { background: var(--color-cream); color: var(--color-ink); }
 .v2-surface-spread  { background: var(--color-paper); color: var(--color-ink); }
-.v2-surface-feature { background: var(--color-ink);   color: var(--color-cream); }
-.v2-surface-gold    { background: var(--color-gold);  color: var(--color-ink); }
+.v2-surface-feature { background: var(--color-brand-blue);   color: var(--color-cream); }
+.v2-surface-gold    { background: var(--color-gold);  color: var(--color-cream); }
 
-/* Two type voices only. .v2-display sets the spread's base sans (Geist);
-   headings opt into the serif with `font-display` (Fraunces). .v2-mono keeps
-   the small-caps label treatment (uppercase + tracking from the size classes)
-   but in the sans, not a monospace. .v2-italic is Fraunces' own italic. */
+/* One type family, Open Sans. `font-display` sets ExtraBold headings, .v2-mono
+   the upper-case label treatment, and .v2-italic the SemiBold quote voice. */
 .v2-display { font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif; }
-.v2-italic  { font-family: var(--font-display), Georgia, serif; font-style: italic; font-weight: 400; }
+.v2-italic  { font-family: var(--font-display), sans-serif; font-style: normal; font-weight: 600; }
+/* Emphasised words change colour only; the brand type has no italic voice. */
+.font-display em { font-style: normal; }
 .v2-mono    { font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif; }
 
-.v2-size-cover      { font-size: clamp(4rem, 12vw, 11rem); line-height: 0.92; letter-spacing: -0.035em; }
-.v2-size-feature    { font-size: clamp(3rem, 7vw, 6rem);   line-height: 0.98; letter-spacing: -0.028em; }
-.v2-size-section    { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.02em; }
-.v2-size-standfirst { font-size: clamp(2.4rem, 4.6vw, 5rem); line-height: 1.04; letter-spacing: -0.012em; }
-.v2-size-body       { font-size: clamp(17px, 1.3vw, 20px); line-height: 1.62; }
-.v2-size-folio      { font-size: clamp(11px, 0.9vw, 13px); letter-spacing: 0.18em; text-transform: uppercase; }
-.v2-size-eyebrow    { font-size: clamp(12px, 1vw, 14px);   letter-spacing: 0.22em; text-transform: uppercase; }
+.v2-size-cover      { font-size: clamp(3rem, 9vw, 8rem); line-height: 1.15; letter-spacing: -0.02em; }
+.v2-size-feature    { font-size: clamp(2.25rem, 5vw, 4.5rem);   line-height: 1.2; letter-spacing: -0.01em; }
+.v2-size-section    { font-size: clamp(1.6rem, 3vw, 2.75rem); line-height: 1.2; letter-spacing: -0.01em; }
+.v2-size-standfirst { font-size: clamp(1.75rem, 3.3vw, 3.4rem); line-height: 1.2; letter-spacing: -0.01em; }
+.v2-size-body       { font-size: clamp(16px, 1.2vw, 18px); line-height: 1.5; }
+.v2-size-folio      { font-size: clamp(11px, 0.9vw, 13px); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.v2-size-eyebrow    { font-size: clamp(12px, 1vw, 14px);   font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
 
 /* Section-intro copy runs the full width of its container. Wrap a standalone
    intro block (nothing beside it) in .v2-lede and its heading + lede are never
@@ -312,9 +317,9 @@ button:focus-visible {
 .v2-lede :is(h1, h2, h3, p) { max-width: none; }
 
 /* Shared H2 opener scale (DESIGN.md §3 Headline/Feature). One scale across
-   every spread; pair with `font-display` (Fraunces) on the element. Color and
-   the one gold-italic emphasis word stay inline per spread. */
-.v2-headline { font-size: clamp(3.75rem, 6vw, 5.5rem); line-height: 0.98; letter-spacing: -0.026em; }
+   every spread; pair with `font-display` on the element. Color and
+   the one blue emphasis word stay inline per spread. */
+.v2-headline { font-size: clamp(2.25rem, 4.6vw, 4.25rem); line-height: 1.2; letter-spacing: -0.01em; }
 
 .v2-photo-tint    { filter: saturate(0.96) contrast(1.02); }
 .v2-photo-duotone { filter: saturate(0.92) contrast(1.04) sepia(0.06); }
@@ -322,16 +327,16 @@ button:focus-visible {
 .v2-rule       { height: 1px; background: currentColor; opacity: 0.18; }
 .v2-rule-gold  { height: 1px; background: var(--color-gold); opacity: 0.7; }
 
-/* Editorial drop cap. Float-left initial set in upright Fraunces, sized in `em`
+/* Editorial drop cap. Float-left initial set in ExtraBold, sized in `em`
    so it scales with the body copy and spans ~2 text lines — never taller than a
    short (2-line) paragraph. Line-based, not a hardcoded height, so it holds at
    any viewport width. Apply to a <p> whose first letter should anchor it. */
 .v2-dropcap::first-letter {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-display), sans-serif;
   font-style: normal;
-  font-weight: 400;
+  font-weight: 800;
   float: left;
-  font-size: 3.24em;
+  font-size: 3.1em;
   line-height: 0.9;
   margin: 0.02em 0.08em -0.04em -0.02em;
   color: inherit;
@@ -381,7 +386,7 @@ button:focus-visible {
    transparent spreads blend into each other instead of stamping flat plates.
    Single source of truth shared by every morphing page. */
 .v2-bg-morph {
-  background-image: linear-gradient(180deg, oklch(0.965 0.016 82) 0%, oklch(0.952 0.026 85) 38%, oklch(0.968 0.014 81) 62%, oklch(0.952 0.026 85) 84%, oklch(0.963 0.018 82) 100%);
+  background-image: linear-gradient(180deg, #ffffff 0%, var(--color-paper) 38%, #ffffff 62%, var(--color-paper) 84%, #ffffff 100%);
 }
 
 /* White plate that dissolves into the page morph at one edge (so a spread reads
@@ -502,7 +507,7 @@ button:focus-visible {
 /* The site's eyebrow treatment, matched to the Eyebrow primitive so a label in
    the dashboard reads exactly like a label on a spread. */
 @utility script-label {
-  @apply text-[11px] font-medium uppercase tracking-[0.32em] text-gold;
+  @apply text-[11px] font-medium uppercase tracking-[0.16em] text-accent-ink;
 }
 
 @utility button-base {
@@ -510,7 +515,7 @@ button:focus-visible {
      their declarations are inlined rather than @applied. */
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   font-size: clamp(11px, 0.9vw, 13px);
-  letter-spacing: 0.18em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 
   @apply inline-flex min-h-11 w-fit items-center justify-center gap-2 border
@@ -524,9 +529,9 @@ button:focus-visible {
 /* The site's CTA: outlined in gold, filling on hover rather than shouting by
    default. Editorial, not a SaaS button. */
 @utility button-primary {
-  @apply button-base border-gold-strong bg-gold-strong/[0.06] text-gold-strong
-    hover:bg-gold-strong hover:text-cream
-    focus-visible:bg-gold-strong focus-visible:text-cream;
+  @apply button-base border-accent-ink bg-accent-ink/[0.06] text-accent-ink
+    hover:bg-accent-ink hover:text-cream
+    focus-visible:bg-accent-ink focus-visible:text-cream;
 }
 
 @utility button-secondary {
@@ -543,9 +548,9 @@ button:focus-visible {
      against the dark shell. */
   background: linear-gradient(
     90deg,
-    rgb(12 31 52 / 0.06) 0%,
-    rgb(184 112 81 / 0.14) 50%,
-    rgb(12 31 52 / 0.06) 100%
+    rgb(5 67 114 / 0.06) 0%,
+    rgb(197 143 27 / 0.14) 50%,
+    rgb(5 67 114 / 0.06) 100%
   );
   background-size: 200% 100%;
 
@@ -583,16 +588,16 @@ button:focus-visible {
   --color-ink: oklch(0.95 0.008 82);
   --color-muted: oklch(0.72 0.016 250);
   --color-line: oklch(0.36 0.014 250);
-  --color-gold: oklch(0.78 0.14 78);
-  --color-gold-strong: oklch(0.74 0.14 76);
-  --color-admin-navy: #101a26;
+  --color-gold: #c58f1b;
+  --color-accent-ink: #9bb4c7;
+  --color-admin-navy: #054372;
   --color-admin-ink: #f3eee5;
   --color-admin-ink-soft: #c4bbad;
   --color-admin-parchment: #131a22;
-  --color-admin-clay: #d08b68;
-  --color-admin-copper: #d08b68;
-  --color-admin-copper-dark: #b97050;
-  --color-admin-gold: #dfa951;
+  --color-admin-clay: #9bb4c7;
+  --color-admin-copper: #9bb4c7;
+  --color-admin-copper-dark: #9bb4c7;
+  --color-admin-gold: #c58f1b;
   --color-admin-surface: rgb(27 35 44 / 88%);
   --color-admin-panel: #1b232c;
   --color-admin-rule: rgb(255 255 255 / 14%);
@@ -602,7 +607,7 @@ button:focus-visible {
   --color-admin-sidebar-hover: rgb(255 255 255 / 5%);
   --color-admin-sidebar-ink: #f3eee5;
   --color-admin-sidebar-ink-soft: #aeb7c1;
-  --color-admin-sidebar-accent: #dfa951;
+  --color-admin-sidebar-accent: #9bb4c7;
   --color-admin-sidebar-rule: rgb(255 255 255 / 10%);
 }
 
@@ -614,16 +619,16 @@ button:focus-visible {
     --color-ink: oklch(0.95 0.008 82);
     --color-muted: oklch(0.72 0.016 250);
     --color-line: oklch(0.36 0.014 250);
-    --color-gold: oklch(0.78 0.14 78);
-    --color-gold-strong: oklch(0.74 0.14 76);
-    --color-admin-navy: #101a26;
+    --color-gold: #c58f1b;
+    --color-accent-ink: #9bb4c7;
+    --color-admin-navy: #054372;
     --color-admin-ink: #f3eee5;
     --color-admin-ink-soft: #c4bbad;
     --color-admin-parchment: #131a22;
-    --color-admin-clay: #d08b68;
-    --color-admin-copper: #d08b68;
-    --color-admin-copper-dark: #b97050;
-    --color-admin-gold: #dfa951;
+    --color-admin-clay: #9bb4c7;
+    --color-admin-copper: #9bb4c7;
+    --color-admin-copper-dark: #9bb4c7;
+    --color-admin-gold: #c58f1b;
     --color-admin-surface: rgb(27 35 44 / 88%);
     --color-admin-panel: #1b232c;
     --color-admin-rule: rgb(255 255 255 / 14%);
@@ -633,7 +638,7 @@ button:focus-visible {
     --color-admin-sidebar-hover: rgb(255 255 255 / 5%);
     --color-admin-sidebar-ink: #f3eee5;
     --color-admin-sidebar-ink-soft: #aeb7c1;
-    --color-admin-sidebar-accent: #dfa951;
+    --color-admin-sidebar-accent: #9bb4c7;
     --color-admin-sidebar-rule: rgb(255 255 255 / 10%);
   }
 }
@@ -642,7 +647,7 @@ button:focus-visible {
   background: linear-gradient(
     90deg,
     rgb(255 255 255 / 0.06) 0%,
-    rgb(223 169 81 / 0.13) 50%,
+    rgb(197 143 27 / 0.13) 50%,
     rgb(255 255 255 / 0.06) 100%
   );
   background-size: 200% 100%;
@@ -653,7 +658,7 @@ button:focus-visible {
     background: linear-gradient(
       90deg,
       rgb(255 255 255 / 0.06) 0%,
-      rgb(223 169 81 / 0.13) 50%,
+      rgb(197 143 27 / 0.13) 50%,
       rgb(255 255 255 / 0.06) 100%
     );
     background-size: 200% 100%;
@@ -670,14 +675,14 @@ button:focus-visible {
   --ink: var(--color-ink);
   --ink-soft: var(--color-muted);
   --parchment: var(--color-cream);
-  --clay: var(--color-gold-strong);
-  --copper: var(--color-gold-strong);
-  --copper-dark: var(--color-gold-strong);
+  --clay: var(--color-accent-ink);
+  --copper: var(--color-accent-ink);
+  --copper-dark: var(--color-accent-ink);
   --gold: var(--color-gold);
   --admin-status-archived-bg: rgb(36 31 26 / 8%);
-  --admin-status-archived-fg: #6f6557;
-  --admin-status-draft-bg: rgb(217 167 91 / 18%);
-  --admin-status-draft-fg: #76521b;
+  --admin-status-archived-fg: #5b5758;
+  --admin-status-draft-bg: rgb(197 143 27 / 18%);
+  --admin-status-draft-fg: #231f20;
   --admin-status-published-bg: rgb(22 163 74 / 12%);
   --admin-status-published-fg: #17643a;
   --admin-status-scheduled-bg: rgb(2 132 199 / 12%);
@@ -908,20 +913,20 @@ button:focus-visible {
 .richfield-tuturuuu-editor .tiptap h4 {
   color: var(--color-admin-ink);
   font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: -0.025em;
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
 
 .richfield-tuturuuu-editor .tiptap h1 {
   margin-top: 1.75rem;
   font-size: clamp(2rem, 4vw, 2.75rem);
-  line-height: 1.05;
+  line-height: 1.2;
 }
 
 .richfield-tuturuuu-editor .tiptap h2 {
   margin-top: 1.5rem;
   font-size: clamp(1.55rem, 3vw, 2rem);
-  line-height: 1.12;
+  line-height: 1.2;
 }
 
 .richfield-tuturuuu-editor .tiptap h3 {
@@ -997,17 +1002,18 @@ button:focus-visible {
 .richfield-prose :where(h2, h3, h4) {
   margin-top: 1.25em;
   color: var(--ink);
-  font-family: var(--font-fraunces), serif;
-  letter-spacing: -0.025em;
-  line-height: 1.08;
+  font-family: var(--font-open-sans), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 
 .richfield-prose h2 {
-  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-size: clamp(1.5rem, 3.4vw, 2.4rem);
 }
 
 .richfield-prose h3 {
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
 }
 
 .richfield-prose h4 {
@@ -1029,15 +1035,15 @@ button:focus-visible {
 }
 
 .richfield-prose blockquote {
-  border-left: 3px solid var(--gold-strong);
+  border-left: 3px solid var(--color-gold);
   padding: 0.5rem 0 0.5rem 1.25rem;
   color: color-mix(in srgb, var(--ink) 72%, transparent);
-  font-family: var(--font-fraunces), serif;
+  font-family: var(--font-open-sans), sans-serif;
   font-size: 1.25em;
 }
 
 .richfield-prose a {
-  color: var(--gold-strong);
+  color: var(--color-accent-ink);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
@@ -1070,7 +1076,7 @@ button:focus-visible {
 }
 
 @theme inline {
-  --font-heading: var(--font-fraunces);
+  --font-heading: var(--font-open-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -1149,4 +1155,17 @@ button:focus-visible {
   button:not(:disabled), [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+}
+
+/* The admin follows a light/dark theme; the gold logo belongs on light surfaces
+   and the white one on brand blue, never on near-black. */
+/* Pure white on purpose: the admin theme re-points bg-white utilities, and the
+   gold logo may only sit on white. */
+.admin-logo-light { background: #ffffff; }
+.admin-logo-dark { display: none; }
+[data-admin-theme="dark"] .admin-logo-light { display: none; }
+[data-admin-theme="dark"] .admin-logo-dark { display: inline-flex; }
+@media (prefers-color-scheme: dark) {
+  [data-admin-theme="system"] .admin-logo-light { display: none; }
+  [data-admin-theme="system"] .admin-logo-dark { display: inline-flex; }
 }

@@ -4,10 +4,10 @@ import { Suspense } from "react";
 function VerifyTokenFallback() {
   return (
     <>
-      <div className="grid size-12 place-items-center border border-line font-display text-2xl text-gold">
+      <div className="grid size-12 place-items-center border border-line font-display text-2xl text-accent-ink">
         ...
       </div>
-      <h1 className="mt-5 font-display text-4xl leading-none text-gold">
+      <h1 className="mt-5 font-display text-4xl leading-none text-accent-ink">
         Connecting Richfield
       </h1>
       <p className="mt-3 text-sm leading-6 text-admin-ink-soft">

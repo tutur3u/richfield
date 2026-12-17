@@ -71,13 +71,13 @@ export function GroupOverviewSpread({ locale = "en" }: { locale?: Locale }) {
           lang={locale}
           className="col-span-12 flex max-w-[52ch] flex-col gap-y-[var(--v2-rhythm)] [hyphens:none] lg:col-span-5"
         >
-          <p className="v2-dropcap v2-size-body text-justify opacity-90">
+          <p className="v2-dropcap v2-size-body opacity-90">
             {groupIntro[0]}
           </p>
-          <p className="v2-size-body text-justify opacity-90">
+          <p className="v2-size-body opacity-90">
             {groupIntro[1]}
           </p>
-          <p className="v2-size-body text-justify opacity-90">
+          <p className="v2-size-body opacity-90">
             {groupIntro[2]}
           </p>
         </RevealOnScroll>

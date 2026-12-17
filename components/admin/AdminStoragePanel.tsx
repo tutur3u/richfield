@@ -592,7 +592,7 @@ export function StoragePanel({
               </Link>
             </div>
           </div>
-          <div className="mt-6 h-3 overflow-hidden border border-[rgba(184,112,81,0.34)] bg-white/72">
+          <div className="mt-6 h-3 overflow-hidden border border-[rgba(197,143,27,0.34)] bg-white/72">
             <div
               className="h-full bg-[var(--clay)]"
               style={{ width: `${usagePercentage}%` }}
@@ -666,7 +666,7 @@ export function StoragePanel({
 
         <div className="grid gap-4 lg:grid-cols-2">
           <form
-            className="grid min-w-0 gap-3 border border-[rgba(184,112,81,0.34)] bg-white/58 p-4"
+            className="grid min-w-0 gap-3 border border-[rgba(197,143,27,0.34)] bg-white/58 p-4"
             onSubmit={uploadSelectedFile}
           >
             <label className="grid min-w-0 gap-2">
@@ -674,7 +674,7 @@ export function StoragePanel({
                 {RICHFIELD_ADMIN_COPY.storage.chooseFile}
               </span>
               <input
-                className="min-h-11 w-full min-w-0 border border-[rgba(184,112,81,0.42)] bg-white/78 px-3 py-2 text-sm text-[var(--ink)]"
+                className="min-h-11 w-full min-w-0 border border-[rgba(197,143,27,0.42)] bg-white/78 px-3 py-2 text-sm text-[var(--ink)]"
                 onChange={(event) =>
                   setUploadFile(event.currentTarget.files?.[0] ?? null)
                 }
@@ -691,7 +691,7 @@ export function StoragePanel({
           </form>
 
           <form
-            className="grid min-w-0 gap-3 border border-[rgba(184,112,81,0.34)] bg-white/58 p-4"
+            className="grid min-w-0 gap-3 border border-[rgba(197,143,27,0.34)] bg-white/58 p-4"
             onSubmit={createFolder}
           >
             <label className="grid min-w-0 gap-2">
@@ -699,7 +699,7 @@ export function StoragePanel({
                 {RICHFIELD_ADMIN_COPY.storage.folderName}
               </span>
               <input
-                className="min-h-11 w-full min-w-0 border border-[rgba(184,112,81,0.42)] bg-white/78 px-3 text-sm text-[var(--ink)] outline-none focus:border-[var(--gold)]"
+                className="min-h-11 w-full min-w-0 border border-[rgba(197,143,27,0.42)] bg-white/78 px-3 text-sm text-[var(--ink)] outline-none focus:border-[var(--gold)]"
                 onChange={(event) => setFolderName(event.currentTarget.value)}
                 placeholder={RICHFIELD_ADMIN_COPY.storage.folderName}
                 value={folderName}
@@ -739,7 +739,7 @@ export function StoragePanel({
               />
             ))
           ) : (
-            <p className="border border-dashed border-[rgba(184,112,81,0.5)] bg-white/58 p-6 text-sm leading-6 text-[var(--ink-soft)]">
+            <p className="border border-dashed border-[rgba(197,143,27,0.5)] bg-white/58 p-6 text-sm leading-6 text-[var(--ink-soft)]">
               {RICHFIELD_ADMIN_COPY.storage.emptyFiles}
             </p>
           )}

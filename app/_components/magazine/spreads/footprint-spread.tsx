@@ -33,7 +33,7 @@ export function FootPrintSpread({ locale = "en" }: { locale?: Locale }) {
               </span>
             </h2>
 
-            <p className="v2-size-body text-justify opacity-90">
+            <p className="v2-size-body opacity-90">
               {t("body")}
             </p>
           </RevealOnScroll>

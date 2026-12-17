@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { createPortal } from "react-dom";
@@ -9,6 +8,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useFocusTrap } from "@/app/_hooks/use-focus-trap";
 
 import { EASE_OUT_EXPO } from "@/app/_components/magazine/_ease";
+import { BrandLogo } from "@/app/_components/brand/brand-logo";
 import { LanguageSwitcher } from "@/app/_components/magazine/chrome/language-switcher";
 import type { Locale } from "@/lib/locale";
 
@@ -50,7 +50,7 @@ function navActive(item: NavItem, pathname: string): boolean {
  *
  * `transparentOverHero` is set by pages that open on a full-bleed dark image
  * hero (home, logistics, careers): the bar starts transparent with light type
- * so the image reads edge to edge, then solidifies into the cream bar once the
+ * so the image reads edge to edge, then solidifies into the white bar once the
  * reader scrolls past the hero (where light type would vanish on the cream body).
  */
 export function RunningHead({
@@ -101,19 +101,17 @@ export function RunningHead({
         className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
           transparent
             ? "bg-transparent text-cream"
-            : "border-b border-ink/10 bg-cream/80 text-ink backdrop-blur-md"
+            : "border-b border-ink/10 bg-cream/95 text-ink backdrop-blur-md"
         }`}
         style={{ height: "var(--v2-runhead)" }}
       >
-        <div className="mx-auto flex h-full max-w-[1500px] items-center justify-between gap-6 px-6 sm:px-10 lg:px-12">
+        <div className="mx-auto flex h-full max-w-[1500px] items-center justify-between gap-3 px-6 max-[359px]:px-4 sm:gap-6 sm:px-10 lg:px-12">
           {/* Masthead logo. */}
           <Link href="/" aria-label={t("homeAria")} className="shrink-0">
-            <Image
-              src="/photos/logos/richfield.webp"
-              alt="Richfield Group"
-              width={120}
-              height={110}
-              className="h-[clamp(46px,4.4vw,56px)] w-auto object-contain"
+            <BrandLogo
+              name={transparent ? "richfieldWhite" : "richfieldGold"}
+              className="h-[clamp(36px,3.2vw,46px)] w-auto max-[359px]:h-8"
+              priority
             />
           </Link>
 
@@ -154,7 +152,7 @@ export function RunningHead({
           </nav>
 
           {/* Mobile burger. */}
-          <div className="flex items-center gap-4 lg:hidden">
+          <div className="flex items-center gap-2 sm:gap-4 lg:hidden">
             <LanguageSwitcher
               availability={languageAvailability}
               hrefs={languageHrefs}
@@ -165,7 +163,7 @@ export function RunningHead({
               aria-controls="magazine-drawer"
               aria-label={t("openMenu")}
               onClick={() => setMobileOpen(true)}
-              className="flex h-10 w-10 items-center justify-center text-ink transition-colors hover:text-gold"
+              className="flex h-10 w-10 shrink-0 items-center justify-center text-current transition-opacity hover:opacity-70"
             >
               <BurgerIcon />
             </button>
@@ -211,7 +209,7 @@ function NavTopLink({
   const cls = "v2-mono v2-size-folio relative";
   const inner = (
     <>
-      <span className={active ? "opacity-100" : "opacity-60 transition-opacity duration-200 hover:opacity-90"}>
+      <span className={active ? "opacity-100" : "opacity-85 transition-opacity duration-200 hover:opacity-100"}>
         {children}
       </span>
       {active ? <ActiveUnderline /> : null}
@@ -233,7 +231,7 @@ function ActiveUnderline() {
     <motion.span
       aria-hidden
       layoutId="runhead-underline"
-      className="absolute -bottom-1.5 left-0 right-0 block h-px bg-gold-strong"
+      className="absolute -bottom-1.5 left-0 right-0 block h-px bg-accent-ink"
       transition={{ type: "spring", stiffness: 480, damping: 42 }}
     />
   );
@@ -280,7 +278,7 @@ function Dropdown({
         onClick={() => (open ? onClose() : onOpen())}
         className="v2-mono v2-size-folio relative flex items-center gap-1"
       >
-        <span className={active ? "opacity-100" : "opacity-60 transition-opacity duration-200 hover:opacity-90"}>
+        <span className={active ? "opacity-100" : "opacity-85 transition-opacity duration-200 hover:opacity-100"}>
           {item.label}
         </span>
         <span aria-hidden className="text-[0.8em] opacity-70">▾</span>
@@ -300,7 +298,7 @@ function Dropdown({
         transition={{ duration: reduce ? 0 : 0.18, ease: EASE_OUT_EXPO }}
         className="absolute left-0 top-full pt-[10px]"
       >
-        <ul className="flex min-w-[180px] flex-col rounded-xl border border-ink/10 bg-cream/95 p-2 shadow-[0_18px_40px_-20px_oklch(0.32_0.062_155/0.45)] backdrop-blur-md">
+        <ul className="flex min-w-[180px] flex-col rounded-xl border border-ink/10 bg-cream/95 p-2 shadow-[0_18px_40px_-20px_rgb(5_67_114/0.45)] backdrop-blur-md">
           {item.children.map((leaf) => {
             const leafCls =
               "v2-mono v2-size-folio block whitespace-nowrap rounded px-3 py-2 text-ink/80 transition-colors hover:bg-ink/5 hover:text-ink";
@@ -373,23 +371,17 @@ function MobileNav({
         role="dialog"
         aria-modal="true"
         aria-label={strings.drawerAria}
-        className={`absolute right-0 top-0 flex h-[100svh] w-[min(92vw,420px)] flex-col bg-cream shadow-[0_24px_60px_-20px_oklch(0.32_0.062_155/0.4)] transition-transform duration-[350ms] ease-out-expo ${open ? "translate-x-0" : "translate-x-full"}`}
+        className={`absolute right-0 top-0 flex h-[100svh] w-[min(92vw,420px)] flex-col bg-cream transition-transform duration-[350ms] ease-out-expo ${open ? "translate-x-0 shadow-[0_24px_60px_-20px_rgb(5_67_114/0.4)]" : "translate-x-full"}`}
       >
         <div className="flex h-[68px] items-center justify-between border-b border-line px-5 sm:h-[88px] sm:px-7">
           <Link href="/" onClick={onClose} aria-label={strings.homeAria} className="flex items-center">
-            <Image
-              src="/photos/logos/richfield.webp"
-              alt="Richfield Group"
-              width={64}
-              height={60}
-              className="h-10 w-auto object-contain sm:h-12"
-            />
+            <BrandLogo name="richfieldGold" className="h-9 w-auto sm:h-11" />
           </Link>
           <button
             type="button"
             aria-label={strings.closeMenu}
             onClick={onClose}
-            className="flex h-10 w-10 items-center justify-center text-ink transition-colors hover:text-gold"
+            className="flex h-10 w-10 items-center justify-center text-ink transition-colors hover:text-accent-ink"
           >
             <CloseIcon />
           </button>
@@ -406,7 +398,7 @@ function MobileNav({
                   type="button"
                   aria-expanded={expanded === i}
                   onClick={() => setExpanded((cur) => (cur === i ? null : i))}
-                  className="flex w-full items-baseline justify-between py-5 font-display text-[clamp(28px,6vw,40px)] tracking-[-0.01em] text-ink transition-colors hover:text-gold"
+                  className="flex w-full items-baseline justify-between py-5 font-display text-[clamp(21px,4.56vw,30px)] tracking-[-0.01em] text-ink transition-colors hover:text-accent-ink"
                 >
                   <span>{item.label}</span>
                   <span aria-hidden className={`ml-4 text-[14px] transition-transform duration-200 ${expanded === i ? "rotate-180" : ""}`}>▾</span>
@@ -415,7 +407,7 @@ function MobileNav({
                   <ul className="flex flex-col gap-0 pb-4">
                     {item.children.map((leaf) => {
                       const leafCls =
-                        "block py-2.5 pl-1 font-display text-[clamp(18px,4vw,24px)] text-ink/75 transition-colors hover:text-gold";
+                        "block py-2.5 pl-1 font-display text-[clamp(14px,3.04vw,18px)] text-ink/75 transition-colors hover:text-accent-ink";
                       return (
                         <li key={leaf.href}>
                           {isRoute(leaf.href) ? (
@@ -465,9 +457,9 @@ function MobileLeaf({
   children: React.ReactNode;
 }) {
   const cls =
-    "group flex items-baseline justify-between border-b border-line py-5 font-display text-[clamp(28px,6vw,40px)] tracking-[-0.01em] text-ink transition-colors hover:text-gold";
+    "group flex items-baseline justify-between border-b border-line py-5 font-display text-[clamp(21px,4.56vw,30px)] tracking-[-0.01em] text-ink transition-colors hover:text-accent-ink";
   const arrow = (
-    <span aria-hidden className="ml-4 text-[12px] tracking-[0.24em] text-ink-soft transition-transform duration-200 group-hover:translate-x-1 group-hover:text-gold">
+    <span aria-hidden className="ml-4 text-[12px] tracking-[0.24em] text-ink-soft transition-transform duration-200 group-hover:translate-x-1 group-hover:text-accent-ink">
       →
     </span>
   );

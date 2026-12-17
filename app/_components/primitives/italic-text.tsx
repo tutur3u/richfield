@@ -27,7 +27,7 @@ export function parseItalics(
 
 export function ItalicText({
   text,
-  emClassName = "italic text-gold-strong",
+  emClassName = "text-accent-ink",
 }: {
   text: string;
   emClassName?: string;

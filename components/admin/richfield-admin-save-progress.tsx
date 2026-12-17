@@ -75,7 +75,7 @@ export function SaveProgressPanel({ state }: { state: SaveProgressState }) {
   return (
     <section
       aria-live="polite"
-      className="grid gap-3 border border-[rgba(184,112,81,0.34)] bg-white/68 p-4"
+      className="grid gap-3 border border-[rgba(197,143,27,0.34)] bg-white/68 p-4"
       role="status"
     >
       <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
@@ -93,7 +93,7 @@ export function SaveProgressPanel({ state }: { state: SaveProgressState }) {
       </div>
       <progress
         aria-label="Save progress"
-        className="h-2 w-full overflow-hidden border border-[rgba(184,112,81,0.34)] bg-white accent-[var(--clay)] [&::-moz-progress-bar]:bg-[var(--clay)] [&::-webkit-progress-bar]:bg-white [&::-webkit-progress-value]:bg-[var(--clay)]"
+        className="h-2 w-full overflow-hidden border border-[rgba(197,143,27,0.34)] bg-white accent-[var(--clay)] [&::-moz-progress-bar]:bg-[var(--clay)] [&::-webkit-progress-bar]:bg-white [&::-webkit-progress-value]:bg-[var(--clay)]"
         max={100}
         value={Math.max(0, Math.min(100, state.percent))}
       />

@@ -171,15 +171,15 @@ export default async function CareerPage({ params }: CareerPageProps) {
       />
       <main className="v2-bg-morph min-h-screen px-6 pb-[var(--v2-section)] pt-[calc(var(--v2-runhead)+var(--v2-section))] text-ink sm:px-10 lg:px-12">
         <article className="mx-auto max-w-5xl">
-          <Link className="v2-mono v2-size-folio text-gold-strong" href="/careers">
+          <Link className="v2-mono v2-size-folio text-accent-ink" href="/careers">
             {t("allOpportunities")}
           </Link>
           <div className="mt-10 grid gap-10 border-b border-current/15 pb-12 lg:grid-cols-[1fr_18rem]">
             <div>
-              <p className="v2-mono v2-size-folio text-gold-strong">
+              <p className="v2-mono v2-size-folio text-accent-ink">
                 {(position.department ?? "RICHFIELD GROUP").toUpperCase()}
               </p>
-              <h1 className="font-display mt-5 text-[clamp(3rem,7vw,6.5rem)] leading-[0.95] tracking-[-0.04em]">
+              <h1 className="font-display mt-5 text-[clamp(2.28rem,5.32vw,4.94rem)] leading-[1.2] tracking-[-0.01em]">
                 {position.title}
               </h1>
               {position.summary ? (
@@ -233,7 +233,7 @@ export default async function CareerPage({ params }: CareerPageProps) {
                 {t("applyIntro")}
               </p>
               <a
-                className="v2-mono v2-size-folio mt-6 flex justify-center bg-ink px-5 py-4 text-cream transition-colors hover:bg-gold-strong"
+                className="v2-mono v2-size-folio mt-6 flex justify-center bg-brand-blue px-5 py-4 text-cream transition-colors hover:bg-brand-blue/85"
                 href={applyHref}
                 rel={external ? "noreferrer" : undefined}
                 target={external ? "_blank" : undefined}

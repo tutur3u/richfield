@@ -25,7 +25,7 @@ export function ContactForm({ config }: { config: RichfieldContactForm }) {
         className="rounded-xl border border-green/25 bg-green/5 p-6 sm:p-8"
       >
         <CheckCircle aria-hidden className="mb-4 text-green" size={30} weight="fill" />
-        <div className="font-display text-[clamp(24px,2.5vw,32px)] leading-tight text-ink">
+        <div className="font-display text-[clamp(18px,1.9vw,24px)] leading-[1.2] text-ink">
           <RichfieldProse
             compact
             content={config.successMessage}
@@ -193,7 +193,7 @@ function FieldShell({
       </span>
       {children}
       {errors?.length ? (
-        <span id={errorId} role="alert" className="text-[14px] text-gold">
+        <span id={errorId} role="alert" className="text-[14px] text-accent-ink">
           {errors.join(" ")}
         </span>
       ) : null}

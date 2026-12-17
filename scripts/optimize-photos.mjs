@@ -29,7 +29,6 @@ const PEOPLE = [
 ];
 
 const LOGOS = [
-  { src: "Logos/LOGO RICHFIELD.png", slug: "richfield" },
   { src: "Logos/Mars Wrigley Logo RGB (secondary).png", slug: "mars-wrigley" },
   { src: "Logos/BIC logo.png", slug: "bic" },
   { src: "Logos/Red_Bull_Logo.svg.png", slug: "red-bull" },

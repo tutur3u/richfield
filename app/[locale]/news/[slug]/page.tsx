@@ -90,7 +90,7 @@ export async function generateMetadata({
             meta("news.description"),
           ),
           images: [
-            { url: absoluteUrl(article.imageUrl ?? "/opengraph-image.jpg") },
+            { url: absoluteUrl(article.imageUrl ?? "/brand/share-image.png") },
           ],
           publishedTime: article.publishedAt ?? undefined,
           title: article.title,
@@ -227,13 +227,13 @@ export default async function NewsArticlePage({
           <header className="px-6 pb-10 pt-[calc(var(--v2-runhead)+clamp(3rem,6vw,6rem))] sm:px-10 lg:px-12 lg:pb-14">
             <div className="mx-auto max-w-6xl">
               <Link
-                className="v2-mono v2-size-folio inline-flex min-h-11 items-center gap-3 text-gold-strong transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                className="v2-mono v2-size-folio inline-flex min-h-11 items-center gap-3 text-accent-ink transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
                 href="/news"
               >
                 <span aria-hidden>←</span>
                 {t("allNews")}
               </Link>
-              <div className="v2-mono v2-size-folio mt-9 flex flex-wrap items-center gap-x-3 gap-y-2 text-gold-strong">
+              <div className="v2-mono v2-size-folio mt-9 flex flex-wrap items-center gap-x-3 gap-y-2 text-accent-ink">
                 {article.category ? <span>{article.category}</span> : null}
                 {article.category && publishedDate ? (
                   <span
@@ -254,7 +254,7 @@ export default async function NewsArticlePage({
                 ) : null}
                 <span>{t("readingTime", { minutes: readingMinutes })}</span>
               </div>
-              <h1 className="font-display mt-6 max-w-5xl text-[clamp(3rem,6.4vw,6.75rem)] leading-[0.94] tracking-[-0.04em] text-balance">
+              <h1 className="font-display mt-6 max-w-5xl text-[clamp(2.28rem,4.86vw,5.13rem)] leading-[1.2] tracking-[-0.01em] text-balance">
                 {article.title}
               </h1>
               {article.summary ? (
@@ -289,7 +289,7 @@ export default async function NewsArticlePage({
             <div className="grid border-t border-ink/15 pt-10 lg:grid-cols-[11rem_minmax(0,46rem)] lg:gap-16 lg:pt-14">
               <aside className="mb-8 hidden lg:block">
                 <div className="sticky top-[calc(var(--v2-runhead)+2rem)]">
-                  <p className="v2-mono v2-size-folio text-gold-strong">
+                  <p className="v2-mono v2-size-folio text-accent-ink">
                     {t("storyDetails")}
                   </p>
                   <dl className="mt-5 grid gap-5 border-t border-ink/15 pt-5 text-sm leading-6 text-ink/65">
@@ -337,7 +337,7 @@ export default async function NewsArticlePage({
               <div className="mb-8 flex items-end justify-between gap-6">
                 <div>
                   <Eyebrow>{t("galleryEyebrow")}</Eyebrow>
-                  <h2 className="font-display mt-3 text-[clamp(2.5rem,4vw,4.25rem)] leading-none tracking-[-0.025em]">
+                  <h2 className="font-display mt-3 text-[clamp(1.9rem,3.04vw,3.23rem)] leading-[1.2] tracking-[-0.01em]">
                     {t("galleryHeading")}
                   </h2>
                 </div>
@@ -384,13 +384,13 @@ export default async function NewsArticlePage({
               <Eyebrow>{t("relatedEyebrow")}</Eyebrow>
               <div className="mt-3 flex items-end justify-between gap-6">
                 <h2
-                  className="font-display text-[clamp(2.5rem,4vw,4.25rem)] leading-none tracking-[-0.025em]"
+                  className="font-display text-[clamp(1.9rem,3.04vw,3.23rem)] leading-[1.2] tracking-[-0.01em]"
                   id="related-news-heading"
                 >
                   {t("relatedHeading")}
                 </h2>
                 <Link
-                  className="v2-mono v2-size-folio hidden text-gold-strong hover:text-ink sm:inline-flex"
+                  className="v2-mono v2-size-folio hidden text-accent-ink hover:text-ink sm:inline-flex"
                   href="/news"
                 >
                   {t("viewAll")}
@@ -414,10 +414,10 @@ export default async function NewsArticlePage({
                           />
                         ) : null}
                       </div>
-                      <p className="v2-mono v2-size-folio mt-5 text-gold-strong">
+                      <p className="v2-mono v2-size-folio mt-5 text-accent-ink">
                         {formatDate(related.publishedAt, locale)}
                       </p>
-                      <h3 className="font-display mt-3 text-[clamp(1.65rem,2.2vw,2.25rem)] leading-[1.04] tracking-[-0.02em] text-balance">
+                      <h3 className="font-display mt-3 text-[clamp(1.25rem,1.67vw,1.71rem)] leading-[1.2] tracking-[-0.01em] text-balance">
                         {related.title}
                       </h3>
                     </Link>

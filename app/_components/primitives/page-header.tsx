@@ -131,7 +131,7 @@ function HeadingStack({
   if (headingNode) {
     return (
       <div className="flex max-w-[60ch] flex-col gap-6">
-        <Eyebrow tone="gold">{eyebrow}</Eyebrow>
+        <Eyebrow>{eyebrow}</Eyebrow>
         {headingNode}
         {lede ? (
           <p className={`max-w-[60ch] text-[17px] leading-[1.55] ${ledeColor}`}>

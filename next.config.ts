@@ -48,6 +48,17 @@ const nextConfig: NextConfig = {
   // no dedicated page, so /about resolves to the homepage root.)
   async redirects() {
     return [
+      // Retired brand images that search and social caches may still request.
+      {
+        source: "/photos/logos/richfield.webp",
+        destination: "/brand/Richfield_Horizontal_FullColour_800px.png",
+        permanent: true,
+      },
+      {
+        source: "/opengraph-image.jpg",
+        destination: "/brand/share-image.png",
+        permanent: true,
+      },
       { source: "/v2", destination: "/", permanent: true },
       { source: "/v2/about", destination: "/", permanent: true },
       { source: "/v2/brands", destination: "/brands", permanent: true },

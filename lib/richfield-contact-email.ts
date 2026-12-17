@@ -1,3 +1,5 @@
+import { BRAND_LOGO_PNG } from "@/lib/brand/logos";
+
 const RICHFIELD_ADMIN_ORIGIN = "https://richfieldgroup.com.vn";
 
 export type RichfieldContactEmailInput = {
@@ -45,12 +47,12 @@ function displayReceivedAt(value?: string | null) {
 
 function detailRow(label: string, value: string, href?: string) {
   const content = href
-    ? `<a href="${escapeHtml(href)}" style="color:#965637;text-decoration:underline;text-decoration-color:#d9a75b;text-underline-offset:3px">${escapeHtml(value)}</a>`
+    ? `<a class="accent" href="${escapeHtml(href)}" style="color:#054372;text-decoration:underline;text-decoration-color:#c58f1b;text-underline-offset:3px">${escapeHtml(value)}</a>`
     : escapeHtml(value);
 
   return `<tr>
-    <td class="detail-label" style="width:132px;padding:10px 16px 10px 0;border-bottom:1px solid #eee3d2;color:#786f63;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;vertical-align:top">${escapeHtml(label)}</td>
-    <td style="padding:10px 0;border-bottom:1px solid #eee3d2;color:#241f1a;font-size:15px;line-height:1.55;vertical-align:top">${content}</td>
+    <td class="detail-label" style="width:132px;padding:10px 16px 10px 0;border-bottom:1px solid #e4ded0;color:#5b5758;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;vertical-align:top">${escapeHtml(label)}</td>
+    <td style="padding:10px 0;border-bottom:1px solid #e4ded0;color:#231f20;font-size:15px;line-height:1.55;vertical-align:top">${content}</td>
   </tr>`;
 }
 
@@ -101,7 +103,7 @@ export function buildRichfieldContactEmail(
     ...(receivedAt ? [detailRow("Received", receivedAt)] : []),
   ].join("");
   const action = responseUrl
-    ? `<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:28px 0 0"><tr><td style="border-radius:6px;background:#0c1f34"><a href="${escapeHtml(responseUrl)}" style="display:inline-block;padding:14px 22px;color:#fffdf8;font-size:14px;font-weight:700;letter-spacing:.02em;text-decoration:none">Open response in Richfield&nbsp;&nbsp;→</a></td></tr></table>`
+    ? `<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:28px 0 0"><tr><td style="border-radius:6px;background:#054372"><a href="${escapeHtml(responseUrl)}" style="display:inline-block;padding:14px 22px;color:#ffffff;font-size:14px;font-weight:700;letter-spacing:.02em;text-decoration:none">Open response in Richfield&nbsp;&nbsp;→</a></td></tr></table>`
     : "";
 
   const html = `<!doctype html>
@@ -113,33 +115,33 @@ export function buildRichfieldContactEmail(
   <meta name="supported-color-schemes" content="light dark">
   <style>
     @media only screen and (max-width:620px){.email-shell{padding:16px!important}.email-card{border-radius:12px!important}.email-header,.email-content,.email-footer{padding-left:22px!important;padding-right:22px!important}.detail-label{display:block!important;width:auto!important;padding:12px 0 2px!important;border-bottom:0!important}.detail-label+td{display:block!important;padding:0 0 12px!important}.message-card{padding:18px!important}}
-    @media (prefers-color-scheme:dark){body,.email-shell{background:#101820!important}.email-card,.email-content{background:#18222c!important}.email-content h1,.email-content td,.message-card{color:#f6efe1!important}.email-content p,.email-footer,.detail-label{color:#c4bbad!important}.email-content td{border-color:#34414d!important}.message-card{background:#111a23!important;border-color:#3e4b57!important}}
+    @media (prefers-color-scheme:dark){body,.email-shell{background:#101820!important}.email-card,.email-content{background:#18222c!important}.email-content h1,.email-content td,.message-card{color:#f6efe1!important}.email-content p,.email-footer,.detail-label{color:#c4bbad!important}.email-content .accent{color:#9bb4c7!important}.email-content td{border-color:#34414d!important}.message-card{background:#111a23!important;border-color:#3e4b57!important}}
   </style>
 </head>
-<body style="margin:0;padding:0;background:#f3eee5;color:#241f1a;font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased">
+<body style="margin:0;padding:0;background:#f8f3e7;color:#231f20;font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased">
   <div style="display:none;max-height:0;overflow:hidden;opacity:0">New ${escapeHtml(inquiryType)} enquiry from ${escapeHtml(company)}.</div>
-  <table class="email-shell" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;background:#f3eee5;padding:36px 16px">
+  <table class="email-shell" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;background:#f8f3e7;padding:36px 16px">
     <tr><td align="center">
-      <table class="email-card" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:640px;overflow:hidden;border:1px solid #e4d8c5;border-radius:16px;background:#fffdf8;box-shadow:0 16px 44px rgba(36,31,26,.08)">
-        <tr><td class="email-header" style="padding:24px 34px;background:#0c1f34;border-top:4px solid #d9a75b">
+      <table class="email-card" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:640px;overflow:hidden;border:1px solid #e4ded0;border-radius:16px;background:#ffffff;box-shadow:0 16px 44px rgba(35,31,32,.08)">
+        <tr><td class="email-header" style="padding:24px 34px;background:#054372;border-top:4px solid #c58f1b">
           <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr>
-            <td style="color:#fffdf8;font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;letter-spacing:-.01em">Richfield</td>
-            <td align="right"><span style="display:inline-block;border:1px solid rgba(217,167,91,.55);border-radius:999px;padding:6px 10px;color:#e8be79;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">New enquiry</span></td>
+            <td><img src="${RICHFIELD_ADMIN_ORIGIN}${BRAND_LOGO_PNG.white.src}" width="153" height="40" alt="Richfield" style="display:block;border:0;width:153px;height:40px;color:#ffffff;font-size:22px;font-weight:700"></td>
+            <td align="right"><span style="display:inline-block;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:6px 10px;color:#ffffff;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">New enquiry</span></td>
           </tr></table>
         </td></tr>
-        <tr><td class="email-content" style="padding:34px;background:#fffdf8">
-          <p style="margin:0 0 8px;color:#965637;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">${escapeHtml(inquiryType)}</p>
-          <h1 style="margin:0;color:#241f1a;font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1.18;letter-spacing:-.02em">A new conversation is ready.</h1>
-          <p style="margin:12px 0 26px;color:#6f6557;font-size:15px;line-height:1.65">${escapeHtml(name)} from ${escapeHtml(company)} reached out through the Richfield website.</p>
+        <tr><td class="email-content" style="padding:34px;background:#ffffff">
+          <p class="accent" style="margin:0 0 8px;color:#054372;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">${escapeHtml(inquiryType)}</p>
+          <h1 style="margin:0;color:#231f20;font-weight:700;font-size:30px;line-height:1.18;letter-spacing:-.02em">A new conversation is ready.</h1>
+          <p style="margin:12px 0 26px;color:#5b5758;font-size:15px;line-height:1.65">${escapeHtml(name)} from ${escapeHtml(company)} reached out through the Richfield website.</p>
           <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse">${details}</table>
-          <div class="message-card" style="margin-top:26px;padding:22px;border:1px solid #e4d8c5;border-left:4px solid #d9a75b;border-radius:8px;background:#f8f3e9;color:#241f1a">
-            <p style="margin:0 0 10px;color:#965637;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Message</p>
+          <div class="message-card" style="margin-top:26px;padding:22px;border:1px solid #e4ded0;border-left:4px solid #c58f1b;border-radius:8px;background:#f8f3e7;color:#231f20">
+            <p class="accent" style="margin:0 0 10px;color:#054372;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Message</p>
             <p style="margin:0;font-size:16px;line-height:1.72;white-space:pre-wrap;word-break:break-word">${escapeHtml(message)}</p>
           </div>
           ${action}
-          <p style="margin:24px 0 0;color:#6f6557;font-size:13px;line-height:1.6">Reply directly to this email to write back to ${escapeHtml(name)}.</p>
+          <p style="margin:24px 0 0;color:#5b5758;font-size:13px;line-height:1.6">Reply directly to this email to write back to ${escapeHtml(name)}.</p>
         </td></tr>
-        <tr><td class="email-footer" style="padding:20px 34px;border-top:1px solid #e4d8c5;background:#f8f3e9;color:#786f63;font-size:11px;line-height:1.6">Sent securely from the Richfield contact form · richfieldgroup.com.vn</td></tr>
+        <tr><td class="email-footer" style="padding:20px 34px;border-top:1px solid #e4ded0;background:#f8f3e7;color:#5b5758;font-size:11px;line-height:1.6">Sent securely from the Richfield contact form · richfieldgroup.com.vn</td></tr>
       </table>
     </td></tr>
   </table>

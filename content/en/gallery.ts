@@ -1,3 +1,4 @@
+import { BRAND_LOGOS } from "@/lib/brand/logos";
 import { communityPrograms } from "@/content/en/community";
 import { founder } from "@/content/en/founder";
 import { leaders } from "@/content/en/leadership";
@@ -366,8 +367,8 @@ const sharedLogoImages: SiteImage[] = [
   {
     alt: "Richfield Group logo",
     brand: "Richfield Group",
-    ratio: 120 / 110,
-    src: "/photos/logos/richfield.webp",
+    ratio: BRAND_LOGOS.richfieldGold.width / BRAND_LOGOS.richfieldGold.height,
+    src: BRAND_LOGOS.richfieldGold.src,
     title: "Richfield Group logo",
   },
 ];
@@ -417,7 +418,7 @@ export const richfieldGallerySeeds: GallerySeed[] = [
   }),
   ...[
     { brand: "TCP Group", src: partnerLogos.TCP, title: "TCP Group logo" },
-    { brand: "Richfield Group", src: "/photos/logos/richfield.webp", title: "Richfield Group logo" },
+    { brand: "Richfield Group", src: BRAND_LOGOS.richfieldGold.src, title: "Richfield Group logo" },
     { brand: "Dory Rich", src: partnerLogos["Dory Rich"], title: "Dory Rich logo" },
   ].map((image, index) =>
     seed({

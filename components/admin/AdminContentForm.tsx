@@ -1295,7 +1295,7 @@ export function ContentForm({
               <span className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--clay)]">
                 {t("preview")}
               </span>
-              <div className="relative aspect-[4/3] w-full overflow-hidden border border-[rgba(184,112,81,0.42)] bg-[rgba(239,207,178,0.4)]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden border border-[rgba(197,143,27,0.42)] bg-[rgba(239,207,178,0.4)]">
                 {showImagePreview ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -1323,8 +1323,8 @@ export function ContentForm({
                 aria-label={t("uploadImage")}
                 className={`grid min-h-44 cursor-pointer place-items-center gap-2 border border-dashed px-4 py-6 text-center transition ${
                   imageDragActive
-                    ? "border-[var(--gold)] bg-[rgba(217,167,91,0.14)]"
-                    : "border-[rgba(184,112,81,0.5)] bg-[var(--parchment)] hover:border-[var(--copper)]"
+                    ? "border-[var(--gold)] bg-[rgba(197,143,27,0.14)]"
+                    : "border-[rgba(197,143,27,0.5)] bg-[var(--parchment)] hover:border-[var(--copper)]"
                 } ${isBusy || imageProcessing ? "cursor-not-allowed opacity-60" : ""}`}
                 onClick={() => {
                   if (!isBusy && !imageProcessing) imageInputRef.current?.click();
@@ -1382,7 +1382,7 @@ export function ContentForm({
                 value={draft.imageAlt}
               />
               {effectiveItem?.imageAssetId ? (
-                <label className="flex items-center gap-3 border border-[rgba(184,112,81,0.38)] bg-white px-3 py-3 text-sm text-[var(--ink)]">
+                <label className="flex items-center gap-3 border border-[rgba(197,143,27,0.38)] bg-white px-3 py-3 text-sm text-[var(--ink)]">
                   <input
                     checked={draft.removeImage}
                     className="size-4 accent-[var(--clay)]"

@@ -1,4 +1,5 @@
 import { site } from "@/content/en/site";
+import { BRAND_LOGO_PNG } from "@/lib/brand/logos";
 import type { Metadata } from "next";
 import type { Locale } from "@/lib/locale";
 import { localizedPath } from "@/lib/localized-route";
@@ -36,7 +37,7 @@ export function pageOpenGraph({
       {
         alt: "Richfield Group — market entry and nationwide distribution",
         height: 630,
-        url: absoluteUrl("/opengraph-image.jpg"),
+        url: absoluteUrl("/brand/share-image.png"),
         width: 1200,
       },
     ],
@@ -118,9 +119,9 @@ export function organizationJsonLd() {
     legalName: site.legalName,
     logo: {
       "@type": "ImageObject",
-      contentUrl: absoluteUrl("/photos/logos/richfield.webp"),
-      height: 667,
-      width: 720,
+      contentUrl: absoluteUrl(BRAND_LOGO_PNG.gold.src),
+      height: BRAND_LOGO_PNG.gold.height,
+      width: BRAND_LOGO_PNG.gold.width,
     },
     name: site.name,
     sameAs: Object.values(site.socials).filter(Boolean),

@@ -103,12 +103,12 @@ export function HubScrollytelling({ locale = "en" }: { locale?: Locale }) {
               className="flex flex-col justify-center py-[var(--v2-section)] lg:min-h-screen lg:max-w-[600px] lg:py-[12vh]"
             >
               <RevealOnScroll as="div" delayMs={0}>
-                <p className="v2-mono v2-size-folio text-gold-strong">
+                <p className="v2-mono v2-size-folio text-accent-ink">
                   {hub.location}
                 </p>
               </RevealOnScroll>
               <RevealOnScroll as="div" delayMs={90}>
-                <h2 className="font-display mt-[var(--v2-rhythm)] text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.0] tracking-[-0.022em]">
+                <h2 className="font-display mt-[var(--v2-rhythm)] text-[clamp(1.67rem,3.04vw,2.58rem)] leading-[1.2] tracking-[-0.01em]">
                   {hub.name}
                 </h2>
               </RevealOnScroll>
@@ -130,7 +130,7 @@ export function HubScrollytelling({ locale = "en" }: { locale?: Locale }) {
                     <dt className="v2-mono v2-size-folio shrink-0 opacity-55">
                       {fact.label}
                     </dt>
-                    <dd className="font-display max-w-[24ch] text-right text-[clamp(1.15rem,1.7vw,1.6rem)] leading-tight tracking-[-0.01em]">
+                    <dd className="font-display max-w-[24ch] text-right text-[clamp(0.87rem,1.29vw,1.22rem)] leading-[1.2] tracking-[-0.01em]">
                       {fact.value}
                     </dd>
                   </RevealOnScroll>

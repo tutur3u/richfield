@@ -25,7 +25,7 @@ export function LanguageSwitcher({
   const linkCls = (active: boolean, available: boolean) =>
     `v2-mono v2-size-folio relative inline-flex min-h-9 min-w-11 items-center justify-center rounded-full px-2.5 transition-[color,background-color,opacity] ${
       active
-        ? "bg-gold-strong/12 text-gold-strong"
+        ? "bg-current/15"
         : available
           ? "opacity-65 hover:bg-current/[0.06] hover:opacity-100"
           : "opacity-45 hover:bg-current/[0.06] hover:opacity-75"
@@ -58,7 +58,7 @@ export function LanguageSwitcher({
             {!available ? (
               <span
                 aria-hidden
-                className="absolute right-1.5 top-1.5 h-1 w-1 rounded-full bg-gold-strong"
+                className="absolute right-1.5 top-1.5 h-1 w-1 rounded-full bg-current"
               />
             ) : null}
           </Link>

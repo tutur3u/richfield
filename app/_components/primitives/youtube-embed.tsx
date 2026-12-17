@@ -45,7 +45,7 @@ export function YouTubeEmbed({
 
   return (
     <div
-      className={`group relative isolate aspect-video w-full overflow-hidden rounded-sm bg-ink ${className}`}
+      className={`group relative isolate aspect-video w-full overflow-hidden rounded-sm bg-brand-blue ${className}`}
     >
       {active ? (
         <iframe

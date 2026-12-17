@@ -14,7 +14,7 @@ export default function SystemNotFound() {
       <section className="parchment-card w-full max-w-[460px] p-7 sm:p-9">
         <span aria-hidden className="block h-px w-12 bg-gold opacity-80" />
         <p className="script-label mt-5">Not found</p>
-        <h1 className="mt-2 font-display text-[clamp(1.9rem,3.4vw,2.5rem)] leading-[1.02] tracking-[-0.015em] text-ink">
+        <h1 className="mt-2 font-display text-[clamp(1.44rem,2.58vw,1.9rem)] leading-[1.2] tracking-[-0.01em] text-ink">
           That page does not exist
         </h1>
         <p className="mt-3 max-w-[38ch] text-sm leading-6 text-admin-ink-soft">

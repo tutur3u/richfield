@@ -36,7 +36,7 @@ export function RichfieldGalleryPanel({
 
           return (
             <section
-              className="grid gap-3 border border-[rgba(184,112,81,0.34)] bg-white p-4 shadow-[0_14px_40px_rgba(82,40,37,0.08)]"
+              className="grid gap-3 border border-[rgba(197,143,27,0.34)] bg-white p-4 shadow-[0_14px_40px_rgba(5,67,114,0.08)]"
               key={page.value}
             >
               <div>
@@ -54,15 +54,15 @@ export function RichfieldGalleryPanel({
                     <button
                       className={`grid min-w-0 gap-2 border bg-[var(--parchment)] p-2 text-left transition ${
                         selectedId === item.id
-                          ? "border-[var(--gold)] shadow-[0_14px_36px_rgba(82,40,37,0.12)]"
-                          : "border-[rgba(184,112,81,0.36)] hover:border-[var(--copper)]"
+                          ? "border-[var(--gold)] shadow-[0_14px_36px_rgba(5,67,114,0.12)]"
+                          : "border-[rgba(197,143,27,0.36)] hover:border-[var(--copper)]"
                       }`}
                       key={item.id}
                       onClick={() => onSelect(item.id)}
                       type="button"
                     >
                       <span
-                        className={`relative block aspect-[4/3] overflow-hidden border border-[rgba(184,112,81,0.32)] bg-[rgba(239,207,178,0.55)] bg-cover bg-center ${
+                        className={`relative block aspect-[4/3] overflow-hidden border border-[rgba(197,143,27,0.32)] bg-[rgba(239,207,178,0.55)] bg-cover bg-center ${
                           item.imageUrl ? "" : "grid place-items-center"
                         }`}
                         style={
@@ -91,7 +91,7 @@ export function RichfieldGalleryPanel({
                   ))}
                 </div>
               ) : (
-                <div className="border border-dashed border-[rgba(184,112,81,0.45)] bg-[var(--parchment)] p-4">
+                <div className="border border-dashed border-[rgba(197,143,27,0.45)] bg-[var(--parchment)] p-4">
                   <p className="text-sm leading-6 text-[var(--ink-soft)]">
                     No images for {getRichfieldGalleryPageLabel(page.value)} yet.
                   </p>

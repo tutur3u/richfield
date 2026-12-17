@@ -52,8 +52,8 @@ describe("admin shell loading behavior", () => {
 });
 
 describe("admin brand placement", () => {
-  it("renders one Richfield | Admin lockup in the top bar", () => {
-    expect(shellSource.match(/t\("shell\.richfield"\)/g)).toHaveLength(1);
+  it("renders one Richfield logo | Admin lockup in the top bar", () => {
+    expect(shellSource.match(/<AdminLogo \/>/g)).toHaveLength(1);
     expect(shellSource.match(/t\("shell\.admin"\)/g)).toHaveLength(1);
   });
 });

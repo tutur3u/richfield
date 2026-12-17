@@ -26,6 +26,7 @@ import {
   ADMIN_SECTION_GROUPS,
   adminSectionsByGroup,
 } from "@/lib/admin/sections";
+import { AdminLogo } from "./AdminLogo";
 import { AdminUserMenu } from "./AdminUserMenu";
 import { cn } from "@/lib/utils";
 
@@ -152,9 +153,7 @@ export function AdminShell({
               className="flex min-w-0 items-center gap-2 text-admin-ink"
               href="/admin"
             >
-              <span className="font-display text-xl leading-none">
-                {t("shell.richfield")}
-              </span>
+              <AdminLogo />
               <span aria-hidden className="text-admin-rule-strong">
                 |
               </span>

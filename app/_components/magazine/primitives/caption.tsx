@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 // ---------------------------------------------------------------------------
 // Caption — an editorial photo/margin caption: a short gold hairline leading
-// a small italic Fraunces line. Ties a photo to a place or detail the way a
+// a small SemiBold line. Ties a photo to a place or detail the way a
 // magazine credit line does, without the web "alt text in a grey bar" look.
 // Render inside the same <figure> as the image, or standalone under it.
 // ---------------------------------------------------------------------------

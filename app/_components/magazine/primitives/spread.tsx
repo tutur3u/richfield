@@ -21,7 +21,7 @@ const SURFACE: Record<Surface, string> = {
   cream: "bg-cream text-ink",
   white: "bg-white text-ink",
   paper: "bg-paper text-ink",
-  ink: "bg-ink text-cream",
+  ink: "bg-brand-blue text-cream",
   // No fill: the spread inherits whatever is behind it (the page gradient), so
   // it morphs across spreads instead of stamping a flat plate.
   transparent: "text-ink",
@@ -87,21 +87,20 @@ export function Spread({
 type EyebrowProps = {
   children: ReactNode;
   /** Colour of the label + rule. */
-  tone?: "gold" | "gold-strong" | "cream";
+  tone?: "accent" | "cream";
   /** Hide the leading rule for a quieter opener. */
   rule?: boolean;
   className?: string;
 };
 
 const TONE: Record<NonNullable<EyebrowProps["tone"]>, string> = {
-  gold: "text-gold",
-  "gold-strong": "text-gold-strong",
+  accent: "text-accent-ink",
   cream: "text-cream/70",
 };
 
 export function Eyebrow({
   children,
-  tone = "gold-strong",
+  tone = "accent",
   rule = true,
   className = "",
 }: EyebrowProps) {

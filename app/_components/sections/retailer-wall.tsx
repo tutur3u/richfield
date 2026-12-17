@@ -87,7 +87,7 @@ export function RetailerWall(_props: { locale?: Locale }) {
               {t("heading")}
             </DisplayHeading>
           </div>
-          <p className="v2-size-body text-justify opacity-90">
+          <p className="v2-size-body opacity-90">
             {t("body")}
           </p>
         </RevealOnScroll>
@@ -95,14 +95,14 @@ export function RetailerWall(_props: { locale?: Locale }) {
         <div className="flex flex-col gap-y-[var(--v2-flow)]">
           {channels.map((channel, i) => (
             <RevealOnScroll key={channel.label} delayMs={i * 80} className="flex flex-col gap-6">
-              <span className="text-[11px] font-medium uppercase tracking-[0.32em] text-green">
+              <span className="text-[12px] font-bold uppercase tracking-[0.12em] text-accent-ink">
                 {channel.label}
               </span>
               <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-5 lg:grid-cols-5 lg:gap-6">
                 {channel.items.map((r) => (
                   <li
                     key={r.src}
-                    className="group flex aspect-[5/3] items-center justify-center rounded-sm bg-paper p-5 ring-1 ring-line/70 transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:ring-gold/60 motion-safe:hover:scale-[1.05] motion-safe:focus-within:scale-[1.05] hover:shadow-[0_12px_28px_-16px_oklch(0.42_0.025_158/0.28)] sm:p-6"
+                    className="group flex aspect-[5/3] items-center justify-center rounded-sm bg-cream p-5 ring-1 ring-line/70 transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:ring-gold/60 motion-safe:hover:scale-[1.05] motion-safe:focus-within:scale-[1.05] hover:shadow-[0_12px_28px_-16px_oklch(0.42_0.025_158/0.28)] sm:p-6"
                   >
                     <Image
                       src={r.src}

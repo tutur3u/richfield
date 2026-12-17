@@ -30,8 +30,8 @@ export function PullQuote({
         &ldquo;
       </span>
       <blockquote
-        className={`font-display relative text-[clamp(1.8rem,3.2vw,3rem)] leading-[1.08] tracking-[-0.02em] ${
-          tone === "gold" ? "text-gold-strong" : ""
+        className={`font-display relative text-[clamp(1.37rem,2.43vw,2.28rem)] leading-[1.2] tracking-[-0.01em] ${
+          tone === "gold" ? "text-accent-ink" : ""
         }`}
       >
         {children}

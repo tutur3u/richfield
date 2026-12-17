@@ -63,7 +63,7 @@ const localBusinessJsonLd = {
 const channelIconByKind = {
   email: {
     Icon: EmailIcon,
-    iconBg: "bg-cream",
+    iconBg: "bg-paper",
     iconFg: "text-ink",
   },
   facebook: {
@@ -73,13 +73,13 @@ const channelIconByKind = {
   },
   office: {
     Icon: MapPinIcon,
-    iconBg: "bg-green",
+    iconBg: "bg-brand-blue",
     iconFg: "text-paper",
   },
   phone: {
     Icon: PhoneIcon,
     iconBg: "bg-gold",
-    iconFg: "text-ink",
+    iconFg: "text-white",
   },
 } as const;
 
@@ -105,13 +105,13 @@ export default async function ContactPage({
 
       <section
         aria-label={t("eyebrow")}
-        className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-cream-gradient pb-[var(--v2-section)] pt-[calc(var(--v2-runhead)+var(--v2-section)/2)]"
+        className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-cream pb-[var(--v2-section)] pt-[calc(var(--v2-runhead)+var(--v2-section)/2)]"
       >
         <div className="mx-auto flex w-full max-w-[1500px] flex-1 flex-col gap-y-[var(--v2-flow)] px-6 sm:px-10 lg:px-12">
           {/* Compact heading — spans full width (nothing on the right). */}
           <RevealOnScroll className="flex w-full flex-col gap-y-[var(--v2-rhythm)]">
-            <Eyebrow tone="gold">{t("eyebrow")}</Eyebrow>
-            <DisplayHeading level={1} className="w-full text-[clamp(34px,4vw,56px)]!">
+            <Eyebrow>{t("eyebrow")}</Eyebrow>
+            <DisplayHeading level={1} className="w-full text-[clamp(28px,3.4vw,48px)]!">
               {contactPage.headline}
             </DisplayHeading>
             <div className="w-full text-[clamp(15px,1.3vw,17px)] leading-[1.55] text-ink-soft">
@@ -137,7 +137,7 @@ export default async function ContactPage({
                       href={c.href}
                       target={c.external ? "_blank" : undefined}
                       rel={c.external ? "noopener noreferrer" : undefined}
-                      className="group flex items-center gap-4 rounded-sm border border-line bg-paper p-4 transition-colors duration-200 hover:border-gold hover:bg-paper/80 sm:p-5"
+                      className="group flex items-center gap-4 rounded-sm border border-line bg-cream p-4 transition-colors duration-200 hover:border-gold hover:bg-paper sm:p-5"
                     >
                       <span
                         className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-sm ${iconBg} ${iconFg}`}
@@ -159,7 +159,7 @@ export default async function ContactPage({
                       </span>
                       <span
                         aria-hidden
-                        className="shrink-0 text-[11px] uppercase tracking-[0.24em] text-gold transition-transform duration-200 group-hover:translate-x-1"
+                        className="shrink-0 text-[11px] uppercase tracking-[0.24em] text-accent-ink transition-transform duration-200 group-hover:translate-x-1"
                       >
                         →
                       </span>
@@ -174,7 +174,7 @@ export default async function ContactPage({
             {/* Form */}
             <RevealOnScroll className="flex flex-col gap-y-[var(--v2-rhythm)]" delayMs={120}>
               <Eyebrow tone="ink">{t("formEyebrow")}</Eyebrow>
-              <div className="rounded-sm border border-line bg-paper p-6 sm:p-8">
+              <div className="rounded-sm border border-line bg-cream p-6 sm:p-8">
                 <ContactForm config={contactForm} />
               </div>
             </RevealOnScroll>

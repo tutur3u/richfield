@@ -49,7 +49,7 @@ export async function generateMetadata({
       siteName: "Richfield Group",
       images: [
         {
-          url: absoluteUrl("/opengraph-image.jpg"),
+          url: absoluteUrl("/brand/share-image.png"),
           width: 1200,
           height: 630,
           alt: "Richfield Group — market entry and nationwide distribution",
@@ -70,7 +70,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      images: [absoluteUrl("/opengraph-image.jpg")],
+      images: [absoluteUrl("/brand/share-image.png")],
     },
     verification: {
       google: process.env.GOOGLE_SITE_VERIFICATION,

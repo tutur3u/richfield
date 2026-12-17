@@ -93,7 +93,7 @@ export function AdminContentItemCard({
     return (
       <button
         aria-current={selected ? "true" : undefined}
-        className={`group grid w-full gap-3 rounded-2xl border p-4 text-left transition-all sm:grid-cols-[minmax(0,1fr)_auto] ${selected ? "border-admin-gold bg-admin-gold/[0.08] shadow-[0_0_0_3px_rgb(217_167_91_/_0.08)]" : "border-admin-rule bg-admin-surface hover:-translate-y-px hover:border-admin-gold hover:shadow-sm"}`}
+        className={`group grid w-full gap-3 rounded-2xl border p-4 text-left transition-all sm:grid-cols-[minmax(0,1fr)_auto] ${selected ? "border-admin-gold bg-admin-gold/[0.08] shadow-[0_0_0_3px_rgb(197_143_27_/_0.08)]" : "border-admin-rule bg-admin-surface hover:-translate-y-px hover:border-admin-gold hover:shadow-sm"}`}
         onClick={() => onOpen(item.id)}
         type="button"
       >
@@ -127,7 +127,7 @@ export function AdminContentItemCard({
             : "gap-1.5 rounded-xl p-4"
       } border ${
         selected
-          ? "border-admin-gold bg-admin-gold/[0.08] shadow-[0_0_0_3px_rgb(217_167_91_/_0.08)]"
+          ? "border-admin-gold bg-admin-gold/[0.08] shadow-[0_0_0_3px_rgb(197_143_27_/_0.08)]"
           : "border-admin-rule bg-admin-surface hover:-translate-y-px hover:border-admin-gold hover:shadow-sm"
       }`}
       onClick={() => onOpen(item.id)}

@@ -54,7 +54,7 @@ export function LifeValues({ locale = "en" }: { locale?: Locale }) {
             <h2 className="font-display v2-size-standfirst w-full text-pretty">
               <ItalicText text={t("heading")} />
             </h2>
-            <p className="v2-size-body w-full text-justify opacity-90">{lifeAtRichfieldIntro}</p>
+            <p className="v2-size-body w-full opacity-90">{lifeAtRichfieldIntro}</p>
           </RevealOnScroll>
 
           <Eyebrow>{t("coreValuesEyebrow")}</Eyebrow>
@@ -68,14 +68,14 @@ export function LifeValues({ locale = "en" }: { locale?: Locale }) {
                 <li
                   key={v.en}
                   tabIndex={0}
-                  className="group/item relative flex flex-col justify-center overflow-hidden border-t border-current/10 py-[clamp(24px,4vw,36px)] pl-[clamp(16px,2vw,28px)] pr-[clamp(12px,1.6vw,24px)] outline-none transition-[opacity,background-color] duration-300 ease-out first:border-t-0 hover:bg-[oklch(0.89_0.04_82)] focus-within:bg-[oklch(0.89_0.04_82)] focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-gold-strong group-hover/index:opacity-55 hover:opacity-100 focus-within:opacity-100 max-lg:[&:last-child]:border-b-0 lg:h-full lg:basis-0 lg:grow lg:justify-center lg:border-t-0 lg:py-[clamp(28px,3.5vw,44px)] lg:[transition-property:flex-grow,opacity,background-color] lg:duration-500 lg:ease-[var(--ease-out-expo)] lg:hover:grow-[2.2] lg:focus-within:grow-[2.2] lg:[&:first-child]:-ml-[calc(max((100vw-1500px)/2,0px)+48px)] lg:[&:first-child]:pl-[calc(max((100vw-1500px)/2,0px)+48px+clamp(16px,2vw,28px))] lg:[&:last-child]:-mr-[calc(max((100vw-1500px)/2,0px)+48px)] lg:[&:last-child]:pr-[calc(max((100vw-1500px)/2,0px)+48px+clamp(12px,1.6vw,24px))]"
+                  className="group/item relative flex flex-col justify-center overflow-hidden border-t border-current/10 py-[clamp(24px,4vw,36px)] pl-[clamp(16px,2vw,28px)] pr-[clamp(12px,1.6vw,24px)] outline-none transition-[opacity,background-color] duration-300 ease-out first:border-t-0 hover:bg-[oklch(0.89_0.04_82)] focus-within:bg-[oklch(0.89_0.04_82)] focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-accent-ink group-hover/index:opacity-55 hover:opacity-100 focus-within:opacity-100 max-lg:[&:last-child]:border-b-0 lg:h-full lg:basis-0 lg:grow lg:justify-center lg:border-t-0 lg:py-[clamp(28px,3.5vw,44px)] lg:[transition-property:flex-grow,opacity,background-color] lg:duration-500 lg:ease-[var(--ease-out-expo)] lg:hover:grow-[2.2] lg:focus-within:grow-[2.2] lg:[&:first-child]:-ml-[calc(max((100vw-1500px)/2,0px)+48px)] lg:[&:first-child]:pl-[calc(max((100vw-1500px)/2,0px)+48px+clamp(16px,2vw,28px))] lg:[&:last-child]:-mr-[calc(max((100vw-1500px)/2,0px)+48px)] lg:[&:last-child]:pr-[calc(max((100vw-1500px)/2,0px)+48px+clamp(12px,1.6vw,24px))]"
                 >
                   <div className="relative isolate flex flex-col gap-1.5">
                     {Icon ? (
                       <Icon
                         aria-hidden
                         weight="light"
-                        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 -translate-x-1/2 -translate-y-1/2 text-[clamp(4.5rem,8vw,8rem)] text-gold-strong opacity-[0.06] transition-opacity duration-500 ease-out group-hover/item:opacity-[0.12]"
+                        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 -translate-x-1/2 -translate-y-1/2 text-[clamp(4.5rem,8vw,8rem)] text-accent-ink opacity-[0.06] transition-opacity duration-500 ease-out group-hover/item:opacity-[0.12]"
                       />
                     ) : null}
 

@@ -86,7 +86,7 @@ export function JourneyTimeline({
                   blooms a soft gold halo. */}
               <span
                 aria-hidden
-                className="relative z-10 mt-[10px] block h-2.5 w-2.5 shrink-0 rounded-full bg-gold [box-shadow:0_0_0_0_oklch(0.72_0.16_78/0)] transition-[scale,background-color,box-shadow,opacity] duration-300 ease-out group-hover/tl:opacity-30 group-hover/item:bg-gold-strong group-hover/item:!opacity-100 group-hover/item:[box-shadow:0_0_0_6px_oklch(0.72_0.16_78/0.24)] motion-safe:group-hover/item:scale-[1.6] lg:absolute lg:left-0 lg:top-[var(--tl-line)] lg:mt-0 lg:-translate-y-1/2"
+                className="relative z-10 mt-[10px] block h-2.5 w-2.5 shrink-0 rounded-full bg-gold [box-shadow:0_0_0_0_rgb(197_143_27/0)] transition-[scale,background-color,box-shadow,opacity] duration-300 ease-out group-hover/tl:opacity-30 group-hover/item:bg-accent-ink group-hover/item:!opacity-100 group-hover/item:[box-shadow:0_0_0_6px_rgb(197_143_27/0.24)] motion-safe:group-hover/item:scale-[1.6] lg:absolute lg:left-0 lg:top-[var(--tl-line)] lg:mt-0 lg:-translate-y-1/2"
               />
 
               {/* Whole entry — dims to a recede state while another milestone is
@@ -108,9 +108,9 @@ export function JourneyTimeline({
                   ) : null}
                 </div>
 
-                {/* Year — deepens to gold-strong with a gold rule that sweeps in
+                {/* Year — deepens to accent-ink with a gold rule that sweeps in
                     underneath on hover. */}
-                <div className="font-display relative inline-block text-[clamp(1.9rem,2.6vw,2.6rem)] leading-none tracking-[-0.02em] text-gold transition-colors duration-300 ease-out after:absolute after:-bottom-[7px] after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-gold-strong after:transition-transform after:duration-[400ms] after:ease-out after:content-[''] group-hover/item:text-gold-strong motion-safe:group-hover/item:after:scale-x-100">
+                <div className="font-display relative inline-block text-[clamp(1.44rem,1.98vw,1.98rem)] leading-[1.2] tracking-[-0.01em] text-accent-ink transition-colors duration-300 ease-out after:absolute after:-bottom-[7px] after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-accent-ink after:transition-transform after:duration-[400ms] after:ease-out after:content-[''] group-hover/item:text-accent-ink motion-safe:group-hover/item:after:scale-x-100">
                   {m.year}
                 </div>
 

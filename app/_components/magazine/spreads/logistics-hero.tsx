@@ -84,7 +84,7 @@ export function LogisticsHero(_props: { locale?: Locale }) {
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="v2-display relative isolate z-10 flex min-h-[100svh] flex-col overflow-hidden bg-ink text-cream"
+      className="v2-display relative isolate z-10 flex min-h-[100svh] flex-col overflow-hidden bg-brand-blue text-cream"
     >
       {/* Full-bleed photo carousel — crossfade + slow zoom. */}
       <AnimatePresence mode="sync" initial={false}>
@@ -115,12 +115,12 @@ export function LogisticsHero(_props: { locale?: Locale }) {
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10
-                   bg-[linear-gradient(180deg,oklch(0.20_0.015_158/0.80)_0%,oklch(0.20_0.015_158/0.30)_20%,oklch(0.20_0.015_158/0.34)_45%,oklch(0.20_0.015_158/0.72)_72%,oklch(0.20_0.015_158/0.96)_100%)]"
+                   bg-[linear-gradient(180deg,rgb(5_67_114/0.80)_0%,rgb(5_67_114/0.30)_20%,rgb(5_67_114/0.34)_45%,rgb(5_67_114/0.72)_72%,rgb(5_67_114/0.96)_100%)]"
       />
       <div
         aria-hidden
         className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[28%] lg:block
-                   bg-[linear-gradient(270deg,oklch(0.22_0.015_158/0.55)_0%,oklch(0.22_0.015_158/0)_100%)]"
+                   bg-[linear-gradient(270deg,rgb(5_67_114/0.55)_0%,rgb(5_67_114/0)_100%)]"
       />
 
       <div className="flex-1" aria-hidden />
@@ -130,10 +130,10 @@ export function LogisticsHero(_props: { locale?: Locale }) {
         <div className="max-w-full">
           <h1 className="font-display v2-headline max-w-full text-balance">
             <motion.span className="block" {...enter(0.55)}>
-              <ItalicText text={t("headlineLine1")} emClassName="italic text-gold" />
+              <ItalicText text={t("headlineLine1")} emClassName="not-italic" />
             </motion.span>
             <motion.span className="block" {...enter(0.73)}>
-              <ItalicText text={t("headlineLine2")} emClassName="italic text-gold" />
+              <ItalicText text={t("headlineLine2")} emClassName="not-italic" />
             </motion.span>
           </h1>
 

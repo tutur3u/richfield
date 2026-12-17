@@ -69,7 +69,7 @@ export function PhotoCycle({
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 h-16
-                   bg-[linear-gradient(180deg,transparent_0%,oklch(0.22_0.015_158/0.45)_100%)]"
+                   bg-[linear-gradient(180deg,transparent_0%,rgb(5_67_114/0.45)_100%)]"
       />
 
       <div

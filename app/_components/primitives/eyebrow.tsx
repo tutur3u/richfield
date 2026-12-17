@@ -1,15 +1,15 @@
-type Tone = "gold" | "muted" | "ink-on-green" | "ink";
+type Tone = "accent" | "muted" | "ink-on-green" | "ink";
 
 const toneClass: Record<Tone, string> = {
-  gold: "text-gold",
+  accent: "text-accent-ink",
   muted: "text-ink-soft",
-  "ink-on-green": "text-gold",
+  "ink-on-green": "text-cream",
   ink: "text-ink",
 };
 
 export function Eyebrow({
   children,
-  tone = "gold",
+  tone = "accent",
   as: Tag = "span",
   className = "",
 }: {
@@ -20,7 +20,7 @@ export function Eyebrow({
 }) {
   return (
     <Tag
-      className={`inline-block text-[11px] font-medium uppercase tracking-[0.32em] ${toneClass[tone]} ${className}`}
+      className={`inline-block text-[11px] font-bold uppercase tracking-[0.12em] ${toneClass[tone]} ${className}`}
     >
       {children}
     </Tag>

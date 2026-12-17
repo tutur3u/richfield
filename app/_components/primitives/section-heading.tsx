@@ -30,7 +30,7 @@ export function SectionHeading({
     <div
       className={`flex flex-col gap-6 ${align === "center" ? "items-center text-center" : ""}`}
     >
-      {eyebrow ? <Eyebrow tone="gold">{eyebrow}</Eyebrow> : null}
+      {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
       <DisplayHeading level={level} tone={headingTone[tone]}>
         {heading}
       </DisplayHeading>

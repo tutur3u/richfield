@@ -76,7 +76,7 @@ export default async function CareersPage({
               {t("vacanciesEyebrow")}
             </p>
             <a
-              className="v2-mono v2-size-folio w-fit text-gold-strong underline decoration-gold-strong underline-offset-[6px]"
+              className="v2-mono v2-size-folio w-fit text-accent-ink underline decoration-accent-ink underline-offset-[6px]"
               href="#vacancies"
             >
               {openPositions.length === 0
@@ -102,7 +102,7 @@ export default async function CareersPage({
               <h2 className="font-display v2-size-standfirst w-full text-balance">
                 <ItalicText text={t("whyHeading")} />
               </h2>
-              <p className="v2-size-body w-full text-justify opacity-90">{peopleFirstIntro}</p>
+              <p className="v2-size-body w-full opacity-90">{peopleFirstIntro}</p>
             </RevealOnScroll>
 
             <div className="grid grid-cols-1 gap-x-[var(--v2-col-gap)] gap-y-[clamp(40px,5vw,64px)] lg:grid-cols-2">
@@ -118,10 +118,10 @@ export default async function CareersPage({
                     />
                   </div>
                   <div>
-                    <h3 className="font-display text-[clamp(1.6rem,2.2vw,2rem)] leading-[1.1] tracking-[-0.018em]">
+                    <h3 className="font-display text-[clamp(1.22rem,1.67vw,1.52rem)] leading-[1.2] tracking-[-0.01em]">
                       {leader.name}
                     </h3>
-                    <p className="v2-mono v2-size-folio mt-1 text-gold-strong">
+                    <p className="v2-mono v2-size-folio mt-1 text-accent-ink">
                       {leader.role.toUpperCase()}
                     </p>
                   </div>
@@ -131,8 +131,8 @@ export default async function CareersPage({
                     structuredContent={leader.bioContent}
                   />
                   {leader.quote ? (
-                    <blockquote className="border-l-2 border-gold-strong pl-5">
-                      <p className="v2-italic text-[clamp(1.2rem,1.8vw,1.5rem)] leading-[1.3] text-gold-strong">
+                    <blockquote className="border-l-2 border-accent-ink pl-5">
+                      <p className="v2-italic text-[clamp(1.2rem,1.8vw,1.5rem)] leading-[1.3] text-accent-ink">
                         “{leader.quote}”
                       </p>
                     </blockquote>
@@ -157,7 +157,7 @@ export default async function CareersPage({
                 >
                   <span
                     aria-hidden
-                    className="font-display text-[2.75rem] leading-[0.6] text-gold-strong"
+                    className="font-display text-[2.75rem] leading-[0.6] text-accent-ink"
                   >
                     “
                   </span>
@@ -178,12 +178,12 @@ export default async function CareersPage({
           <div className="mx-auto grid max-w-[1500px] grid-cols-1 gap-x-[var(--v2-col-gap)] gap-y-[var(--v2-flow)] lg:grid-cols-[28ch_1fr]">
             <RevealOnScroll className="flex flex-col gap-y-[var(--v2-rhythm)]">
               <Eyebrow>{t("practiceEyebrow")}</Eyebrow>
-              <p className="v2-size-body max-w-[34ch] text-justify opacity-90">{benefitsIntro}</p>
+              <p className="v2-size-body max-w-[34ch] opacity-90">{benefitsIntro}</p>
             </RevealOnScroll>
             <ul className="flex flex-col">
               {benefits.map((b, i) => (
                 <RevealOnScroll as="li" key={b} delayMs={i * 60} className="flex items-baseline gap-4 border-t border-current/15 py-4">
-                  <span className="v2-mono v2-size-folio text-gold-strong">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="v2-mono v2-size-folio text-accent-ink">{String(i + 1).padStart(2, "0")}</span>
                   <span className="v2-size-body opacity-90">{b}</span>
                 </RevealOnScroll>
               ))}
@@ -199,7 +199,7 @@ export default async function CareersPage({
               <h2 className="font-display v2-size-standfirst w-full text-balance">
                 <ItalicText text={t("communityHeading")} />
               </h2>
-              <p className="v2-size-body w-full text-justify opacity-90">{communityIntro}</p>
+              <p className="v2-size-body w-full opacity-90">{communityIntro}</p>
             </RevealOnScroll>
 
             <div className="grid grid-cols-1 gap-x-[var(--v2-col-gap)] gap-y-[clamp(32px,4vw,48px)] lg:grid-cols-3">
@@ -244,7 +244,7 @@ export default async function CareersPage({
                 </p>
                 <Link
                   href="/contact"
-                  className="v2-mono v2-size-folio w-fit text-gold-strong underline decoration-gold-strong underline-offset-[6px]"
+                  className="v2-mono v2-size-folio w-fit text-accent-ink underline decoration-accent-ink underline-offset-[6px]"
                 >
                   {t("getInTouch")}
                 </Link>
@@ -254,7 +254,7 @@ export default async function CareersPage({
                 {openPositions.map((position, index) => (
                   <RevealOnScroll
                     as="article"
-                    className="group relative flex flex-col overflow-hidden border border-current/15 bg-paper/75 transition-colors hover:border-gold-strong"
+                    className="group relative flex flex-col overflow-hidden border border-current/15 bg-paper/75 transition-colors hover:border-accent-ink"
                     delayMs={index * 55}
                     key={position.slug}
                   >
@@ -270,7 +270,7 @@ export default async function CareersPage({
                       </div>
                     ) : null}
                     <div className="flex flex-1 flex-col p-6 sm:p-8">
-                    <div className="v2-mono v2-size-folio flex flex-wrap gap-x-3 text-gold-strong">
+                    <div className="v2-mono v2-size-folio flex flex-wrap gap-x-3 text-accent-ink">
                       <span>{(position.department ?? "Richfield Group").toUpperCase()}</span>
                       {position.employmentType ? (
                         <span>{position.employmentType.toUpperCase()}</span>
@@ -307,7 +307,7 @@ export default async function CareersPage({
                         <dd className="mt-1">{position.deadline}</dd>
                       </div>
                     </dl>
-                    <span className="v2-mono v2-size-folio mt-7 text-gold-strong">
+                    <span className="v2-mono v2-size-folio mt-7 text-accent-ink">
                       {t("viewPosition")}
                     </span>
                     </div>

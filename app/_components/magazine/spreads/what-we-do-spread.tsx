@@ -45,13 +45,13 @@ export function WhatWeDoSpread({ locale = "en" }: { locale?: Locale }) {
     <Spread id="what" bg="transparent" className="flex flex-col gap-y-[var(--v2-flow)]">
       {/* Headline block — hangs left with a wide right gutter. */}
       <RevealOnScroll lang={locale} className="flex flex-col gap-y-[var(--v2-rhythm)] [hyphens:none]">
-        <Eyebrow tone="gold">{t("eyebrow")}</Eyebrow>
+        <Eyebrow>{t("eyebrow")}</Eyebrow>
 
         <h2 className="font-display v2-size-standfirst text-balance">
           <ItalicText text={t("heading")} />
         </h2>
 
-        <p className="v2-size-body text-justify opacity-90">
+        <p className="v2-size-body opacity-90">
           {t("intro")}
         </p>
       </RevealOnScroll>
@@ -77,12 +77,12 @@ export function WhatWeDoSpread({ locale = "en" }: { locale?: Locale }) {
                     />
                   </div>
 
-                  <h3 className="font-display flex items-center gap-2 text-[clamp(1.3rem,1.7vw,1.55rem)] leading-[1.1] tracking-[-0.018em] transition-colors duration-[700ms] ease-[var(--ease-out-expo)] group-hover:text-gold-strong">
+                  <h3 className="font-display flex items-center gap-2 text-[clamp(0.99rem,1.29vw,1.18rem)] leading-[1.2] tracking-[-0.01em] transition-colors duration-[700ms] ease-[var(--ease-out-expo)] group-hover:text-accent-ink">
                     {p.name}
-                    <span aria-hidden className="text-gold-strong opacity-0 transition-[translate,opacity] duration-300 group-hover:translate-x-1 group-hover:opacity-100">→</span>
+                    <span aria-hidden className="text-accent-ink opacity-0 transition-[translate,opacity] duration-300 group-hover:translate-x-1 group-hover:opacity-100">→</span>
                   </h3>
 
-                  <p className="v2-size-body text-justify opacity-90">
+                  <p className="v2-size-body opacity-90">
                     {p.shortBody}
                     {/* <span className="v2-italic opacity-70">{meta.formats}</span> */}
                   </p>

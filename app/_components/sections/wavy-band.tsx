@@ -18,7 +18,7 @@ const SIZE = `100% ${WH}, 100% calc(100% - ${WH} - ${WH}), 100% ${WH}`;
 const bandStyle: CSSProperties = {
   // Translucent so the page morph shows through and the band never reads as a
   // static opaque interruption.
-  backgroundColor: "oklch(0.84 0.055 82 / 0.5)",
+  backgroundColor: "rgb(197 143 27 / 0.14)",
   WebkitMaskImage: MASK,
   maskImage: MASK,
   WebkitMaskPosition: "top, center, bottom",

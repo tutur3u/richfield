@@ -925,6 +925,10 @@
         "healthBeauty": "Health & Beauty",
         "specialty": "Mom, Baby & Specialty"
       },
+      "shops": {
+        "button": "Shop online",
+        "newTab": "(opens in a new tab)"
+      },
       "logoAlt": "{name} logo"
     }
   },

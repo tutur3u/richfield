@@ -925,6 +925,10 @@
         "healthBeauty": "Sức khỏe & Làm đẹp",
         "specialty": "Mẹ & Bé, Chuyên biệt"
       },
+      "shops": {
+        "button": "Mua sắm trực tuyến",
+        "newTab": "(mở trong thẻ mới)"
+      },
       "logoAlt": "Logo {name}"
     }
   },
